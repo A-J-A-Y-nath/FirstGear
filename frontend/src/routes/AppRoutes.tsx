@@ -1,8 +1,6 @@
-import {Navigate, Route, Routes} from 'react-router-dom';
+import {Route, Routes} from 'react-router-dom';
 import {ProtectedRoute} from '../auth/ProtectedRoute';
 import {RoleGuard} from '../auth/RoleGuard';
-import {useAuth} from '../auth/useAuth';
-import {getHomePathForRole} from '../config/roles';
 import {AppShell} from '../layouts/AppShell';
 import {AdminDashboardPage} from '../modules/admin/AdminDashboardPage';
 import {AdminUsersPage} from '../modules/admin/AdminUsersPage';
@@ -10,6 +8,12 @@ import {InstructorDashboardPage} from '../modules/instructor/InstructorDashboard
 import {LearnerParentDashboardPage} from '../modules/learner_parent/LearnerParentDashboardPage';
 import {PracticeTestsPage} from '../modules/learner_parent/PracticeTestsPage';
 import {OfficeStaffDashboardPage} from '../modules/office_staff/OfficeStaffDashboardPage';
+import {AboutPage} from '../modules/public_site/AboutPage';
+import {ContactPage} from '../modules/public_site/ContactPage';
+import {LandingPage} from '../modules/public_site/LandingPage';
+import {PublicLayout} from '../modules/public_site/PublicLayout';
+import {ServicesPage} from '../modules/public_site/ServicesPage';
+import {TrainingPage} from '../modules/public_site/TrainingPage';
 import {InstructorsPage} from '../modules/scheduling_fleet/InstructorsPage';
 import {LearnerAvailabilityPage} from '../modules/scheduling_fleet/LearnerAvailabilityPage';
 import {SchedulingCalendarPage} from '../modules/scheduling_fleet/SchedulingCalendarPage';
@@ -29,22 +33,26 @@ import {NotFoundPage} from '../pages/NotFoundPage';
 import {UnauthorizedPage} from '../pages/UnauthorizedPage';
 import {UserRole} from '../types/auth';
 
-function RoleHomeRedirect() {
-  const {user, isAuthenticated, isInitializing} = useAuth();
-  if (isInitializing) return null;
-  if (!isAuthenticated || !user) return <Navigate to="/login" replace />;
-  return <Navigate to={getHomePathForRole(user.role)} replace />;
-}
-
 /**
  * Central application route registry.
+ * Public website routes are accessible without authentication.
  * Protected routes enforce authentication AND role-based access control on direct URL entry.
  */
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/" element={<RoleHomeRedirect />} />
+      {/* Public website */}
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/training" element={<TrainingPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+      </Route>
+
+      {/* Public auth routes (share single LoginPage implementation) */}
+      <Route path="/login" element={<LoginPage initialMode="login" />} />
+      <Route path="/signup" element={<LoginPage initialMode="signup" />} />
 
       {/* Authenticated shell */}
       <Route

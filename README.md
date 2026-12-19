@@ -4,8 +4,37 @@ Build the digital backbone of a driving school that has outgrown WhatsApp and a 
 
 FirstGear is a unified, modular SaaS Driving School Management System that takes a learner from the first phone call to the day they drive away with a licence. It is engineered for parallel development by four independent developers.
 
-> **Current Stage**: Initial Architecture & Foundation Only.  
-> Authentication, RBAC, role-specific layouts/guards, health checks, and the PostgreSQL/FastAPI/React foundation are live. The full business workflows described below (enquiries, scheduling, progress tracking, RTO lifecycle, fleet, billing, and analytics) define the target product scope and are intentionally deferred so all four developers start from one stable, documented base.
+> **Current Stage**: Foundation + Public Learner/Parent Signup + Student & Enrollment Management Completed.  
+> Authentication (including public Learner/Parent signup), RBAC, role-specific layouts/guards, health checks, and the full **Student & Enrollment Management** module (Enquiries/CRM, Learner Registration, Courses, Enrollments, and Private Documents) are implemented with PostgreSQL migrations, seed data, and tests. See **Implementation Status** below for what is done vs. upcoming.
+
+---
+
+## Implementation Status
+
+### Completed
+- **Core Platform Foundation**
+  - FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL backend with UUID primary keys and timezone-aware UTC timestamps
+  - React 19 + Vite + TypeScript + Tailwind CSS v4 + Axios frontend with role-based navigation and protected routes
+  - JWT authentication (`POST /api/v1/auth/login`, `GET /api/v1/auth/me`, `POST /api/v1/auth/logout` with server-side `revoked_tokens` table)
+  - First-run Admin/Owner setup (`GET /api/v1/auth/setup-status`, `POST /api/v1/auth/setup-admin`, CLI `seed_admin`) and Admin user directory (`GET/POST /api/v1/admin/users`)
+  - API & PostgreSQL health checks (`GET /api/v1/health`, `GET /api/v1/health/db`)
+- **Public Learner / Parent Self-Registration**
+  - `POST /api/v1/auth/register` strictly assigns `role = learner_parent` server-side (Admin/Owner, Office Staff, and Instructor accounts remain Admin-provisioned)
+  - Sign-up toggle on `/login` with confirm-password validation and automatic sign-in to `/learner-parent/dashboard`
+- **Student & Enrollment Management Module** (`backend/app/modules/student_enrollment/` & `frontend/src/modules/student_enrollment/`)
+  - **Enquiry & CRM**: Creation, editing, search/filters, sources (`call`, `whatsapp`, `walk_in`, `other`), statuses (`new`, `contacted`, `trial_scheduled`, `trial_completed`, `converted`, `lost`), follow-up history, overdue follow-up indicators, trial lesson scheduling/outcomes, and duplicate-safe **Convert to Enrollment** workflow
+  - **Learner Registration**: Unique `FG-YYYY-NNNN` IDs, personal/contact/emergency/licence/pickup/preference fields, linked 1:1 to a unified `learner_parent` account, with restricted read-only access for assigned Instructors only
+  - **Course Management**: Database-driven configurable courses with Admin add/edit/activate/deactivate; idempotently seeded with **Two-Wheeler** (₹3,500), **Car Learner** (₹7,500), **Car + Licence** (₹10,500), and **Refresher** (₹700/lesson)
+  - **Course Enrollment**: Enrollment history, course assignment, locked fee snapshot, separate government fee estimate, initial payment metadata, and documented `Protocol` integration interfaces for **Finance** (`FIN-PENDING-...`) and **Lesson Credit Service** (`CRD-PENDING-...`)
+  - **Learner Document Management**: Configurable document types, metadata stored in PostgreSQL, private filesystem storage via `DOCUMENT_STORAGE_DIR` (UUID filenames, path-traversal protection, MIME/size checks, SHA-256 checksums), review statuses (`pending`, `uploaded`, `verified`, `rejected`), and protected downloads (denied to Instructors)
+  - Alembic migration `79e6c74001a4_add_student_enrollment_tables` verified across `upgrade` → `downgrade` → `upgrade`
+
+### Upcoming (Deferred to Other Modules)
+- Lesson scheduling, shifts (6 AM–8 PM), self-service rescheduling, `<3 hr` late cancellation rules, and double-booking prevention
+- Mobile instructor post-lesson notes, progress tracking, and practice tests *(in progress on `feature/learning-finance`)*
+- Full RTO lifecycle automation (30-day wait after LL, 6-month LL expiry alerts, test-day vehicle assignment, fail/pass workflows)
+- Fleet management, service/insurance reminders, breakdowns, and traffic fine driver attribution
+- GST invoicing, payment gateway integration, split payments/dues, instructor payouts, and owner analytics dashboards
 
 ---
 
@@ -156,6 +185,11 @@ Initialize the first Admin/Owner account from `.env` (no hardcoded credentials):
 python -m app.scripts.seed_admin
 ```
 
+Seed the default FirstGear courses (4) and document types (6) *(idempotent)*:
+```bash
+python -m app.modules.student_enrollment.seed
+```
+
 Start the FastAPI backend:
 ```bash
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
@@ -208,10 +242,11 @@ In preview mode:
 cd backend
 pytest
 ```
-Tests run against an isolated in-memory SQLite database via the cross-dialect `GUID` column type and verify health checks, invalid/valid login, `/auth/me`, logout token revocation, and RBAC boundaries for all four roles.
+Tests run against an isolated in-memory SQLite database via the cross-dialect `GUID` column type (**8 passing tests**) covering health checks, invalid/valid login, public Learner/Parent signup, `/auth/me`, logout token revocation, RBAC boundaries, course seeding/management, enquiry CRM & duplicate-safe conversion, instructor scoping, and private document upload/download/verification.
 
 ### Frontend Build & Type Check
 ```bash
+cd frontend
 npm run lint
 npm run build
 ```
@@ -233,3 +268,4 @@ npm run build
 
 - [`PROJECT_STRUCTURE.md`](./PROJECT_STRUCTURE.md) — Monorepo layout, ownership, naming conventions, Alembic workflow, and Git branching strategy.
 - [`API_CONTRACTS.md`](./API_CONTRACTS.md) — Versioned `/api/v1` endpoints, envelopes, pagination, errors, and frontend Axios integration rules.
+- [`backend/app/modules/student_enrollment/README.md`](./backend/app/modules/student_enrollment/README.md) — Student & Enrollment API matrix, role permissions, storage configuration, and Finance/Credit integration contracts.
