@@ -9,6 +9,14 @@ import {AdminUsersPage} from '../modules/admin/AdminUsersPage';
 import {InstructorDashboardPage} from '../modules/instructor/InstructorDashboardPage';
 import {LearnerParentDashboardPage} from '../modules/learner_parent/LearnerParentDashboardPage';
 import {OfficeStaffDashboardPage} from '../modules/office_staff/OfficeStaffDashboardPage';
+import {CoursesPage} from '../modules/student_enrollment/CoursesPage';
+import {DocumentsPage} from '../modules/student_enrollment/DocumentsPage';
+import {EnquiriesPage} from '../modules/student_enrollment/EnquiriesPage';
+import {EnquiryDetailPage} from '../modules/student_enrollment/EnquiryDetailPage';
+import {EnrollmentsPage} from '../modules/student_enrollment/EnrollmentsPage';
+import {LearnerDetailPage} from '../modules/student_enrollment/LearnerDetailPage';
+import {LearnerSelfPortalPage} from '../modules/student_enrollment/LearnerSelfPortalPage';
+import {LearnersPage} from '../modules/student_enrollment/LearnersPage';
 import {AccountPage} from '../pages/AccountPage';
 import {LoginPage} from '../pages/LoginPage';
 import {ModulePlaceholderPage} from '../pages/ModulePlaceholderPage';
@@ -65,13 +73,7 @@ export function AppRoutes() {
           path="/admin/courses"
           element={
             <RoleGuard allowedRoles={[UserRole.ADMIN_OWNER]}>
-              <ModulePlaceholderPage
-                title="Courses & Packages"
-                description="Curriculum definition, lesson hour packages, and pricing setup."
-                owner="Developer 1 · Admin Module"
-                modulePath="frontend/src/modules/admin"
-                backPath="/admin/dashboard"
-              />
+              <CoursesPage />
             </RoleGuard>
           }
         />
@@ -103,13 +105,23 @@ export function AppRoutes() {
           path="/office-staff/registrations"
           element={
             <RoleGuard allowedRoles={[UserRole.OFFICE_STAFF, UserRole.ADMIN_OWNER]}>
-              <ModulePlaceholderPage
-                title="Registrations"
-                description="Learner intake forms, document checks, and enrollment approvals."
-                owner="Developer 2 · Office Staff Module"
-                modulePath="frontend/src/modules/office_staff"
-                backPath="/office-staff/dashboard"
-              />
+              <LearnersPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/office-staff/learners"
+          element={
+            <RoleGuard allowedRoles={[UserRole.OFFICE_STAFF, UserRole.ADMIN_OWNER]}>
+              <LearnersPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/office-staff/learners/:learnerId"
+          element={
+            <RoleGuard allowedRoles={[UserRole.OFFICE_STAFF, UserRole.ADMIN_OWNER]}>
+              <LearnerDetailPage />
             </RoleGuard>
           }
         />
@@ -117,13 +129,39 @@ export function AppRoutes() {
           path="/office-staff/enquiries"
           element={
             <RoleGuard allowedRoles={[UserRole.OFFICE_STAFF, UserRole.ADMIN_OWNER]}>
-              <ModulePlaceholderPage
-                title="Enquiries"
-                description="Lead tracking, follow-up queues, and conversion notes."
-                owner="Developer 2 · Office Staff Module"
-                modulePath="frontend/src/modules/office_staff"
-                backPath="/office-staff/dashboard"
-              />
+              <EnquiriesPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/office-staff/enquiries/:enquiryId"
+          element={
+            <RoleGuard allowedRoles={[UserRole.OFFICE_STAFF, UserRole.ADMIN_OWNER]}>
+              <EnquiryDetailPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/office-staff/enrollments"
+          element={
+            <RoleGuard allowedRoles={[UserRole.OFFICE_STAFF, UserRole.ADMIN_OWNER]}>
+              <EnrollmentsPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/office-staff/courses"
+          element={
+            <RoleGuard allowedRoles={[UserRole.OFFICE_STAFF, UserRole.ADMIN_OWNER]}>
+              <CoursesPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/office-staff/documents"
+          element={
+            <RoleGuard allowedRoles={[UserRole.OFFICE_STAFF, UserRole.ADMIN_OWNER]}>
+              <DocumentsPage />
             </RoleGuard>
           }
         />
@@ -183,13 +221,15 @@ export function AppRoutes() {
           path="/instructor/learners"
           element={
             <RoleGuard allowedRoles={[UserRole.INSTRUCTOR, UserRole.ADMIN_OWNER]}>
-              <ModulePlaceholderPage
-                title="Assigned Learners"
-                description="Learner roster, contact summaries, and skill progression notes."
-                owner="Developer 3 · Instructor Module"
-                modulePath="frontend/src/modules/instructor"
-                backPath="/instructor/dashboard"
-              />
+              <LearnersPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/instructor/learners/:learnerId"
+          element={
+            <RoleGuard allowedRoles={[UserRole.INSTRUCTOR, UserRole.ADMIN_OWNER]}>
+              <LearnerDetailPage />
             </RoleGuard>
           }
         />
@@ -221,13 +261,7 @@ export function AppRoutes() {
           path="/learner-parent/courses"
           element={
             <RoleGuard allowedRoles={[UserRole.LEARNER_PARENT, UserRole.ADMIN_OWNER]}>
-              <ModulePlaceholderPage
-                title="Enrolled Courses"
-                description="Active driving courses, syllabus outline, and included hours."
-                owner="Developer 4 · Learner/Parent Module"
-                modulePath="frontend/src/modules/learner_parent"
-                backPath="/learner-parent/dashboard"
-              />
+              <LearnerSelfPortalPage />
             </RoleGuard>
           }
         />
