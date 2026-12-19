@@ -1,6 +1,7 @@
 import {
   BookOpen,
   CalendarClock,
+  ClipboardCheck,
   ClipboardList,
   CreditCard,
   FileBarChart2,
@@ -85,6 +86,15 @@ export const ROLE_NAVIGATION: Record<UserRole, NavItem[]> = {
       section: 'Operations',
       allowedRoles: [UserRole.ADMIN_OWNER],
       description: 'Private learner document verification queue and types.',
+    },
+        {
+      id: 'admin-practice-tests',
+      label: 'Practice Tests',
+      path: '/learner-parent/practice-tests',
+      icon: ClipboardCheck,
+      section: 'Operations',
+      allowedRoles: [UserRole.ADMIN_OWNER, UserRole.OFFICE_STAFF],
+      description: 'Manage question bank, options, explanations, and test templates.',
     },
     {
       id: 'admin-reports',
@@ -183,6 +193,15 @@ export const ROLE_NAVIGATION: Record<UserRole, NavItem[]> = {
       description: 'Reserved for receipts, fee balances, and payment logs.',
       isPlaceholder: true,
       ownerLabel: 'Developer 2 · Office Staff Module',
+    },
+        {
+      id: 'staff-practice-tests',
+      label: 'Practice Tests',
+      path: '/learner-parent/practice-tests',
+      icon: ClipboardCheck,
+      section: 'Operations',
+      allowedRoles: [UserRole.ADMIN_OWNER, UserRole.OFFICE_STAFF],
+      description: 'Manage question bank, options, explanations, and test templates.',
     },
     {
       id: 'staff-account',
@@ -283,6 +302,15 @@ export const ROLE_NAVIGATION: Record<UserRole, NavItem[]> = {
       description: 'Reserved for skill milestones and road-test readiness.',
       isPlaceholder: true,
       ownerLabel: 'Developer 4 · Learner/Parent Module',
+    },
+        {
+      id: 'lp-practice-tests',
+      label: 'Practice Tests',
+      path: '/learner-parent/practice-tests',
+      icon: ClipboardCheck,
+      section: 'Workspace',
+      allowedRoles: [UserRole.LEARNER_PARENT, UserRole.ADMIN_OWNER],
+      description: 'Road signs, traffic rules, mock quizzes, and readiness tracking.',
     },
     {
       id: 'lp-payments',
