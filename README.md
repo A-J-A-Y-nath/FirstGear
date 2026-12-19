@@ -1,9 +1,86 @@
 # FirstGear — Driving School Management System
 
-FirstGear is a modular SaaS Driving School Management System foundation engineered for parallel development by four independent developers.
+Build the digital backbone of a driving school that has outgrown WhatsApp and a whiteboard timetable.
+
+FirstGear is a unified, modular SaaS Driving School Management System that takes a learner from the first phone call to the day they drive away with a licence. It is engineered for parallel development by four independent developers.
 
 > **Current Stage**: Initial Architecture & Foundation Only.  
-> Business modules (registration workflows, course management, lesson booking, instructor allocation, payments, attendance, and full reporting) are intentionally deferred so all four developers start from one stable, documented base.
+> Authentication, RBAC, role-specific layouts/guards, health checks, and the PostgreSQL/FastAPI/React foundation are live. The full business workflows described below (enquiries, scheduling, progress tracking, RTO lifecycle, fleet, billing, and analytics) define the target product scope and are intentionally deferred so all four developers start from one stable, documented base.
+
+---
+
+## The Challenge & About FirstGear
+
+FirstGear is a busy driving school in **Pune** training approximately **120 new learners per month**, from college students learning scooters to office workers learning their first car.
+
+- **Fleet**: 12 dual-control cars (with an extra brake for the instructor) and 6 scooters
+- **Team**: 10 instructors (morning and evening shifts) plus an office team handling enquiries, fees, and RTO paperwork
+- **Goal**: Replace fragmented manual workflows with one unified platform for owners, office staff, instructors, and learners & parents
+
+### Courses
+
+| Course | Fee | Included |
+| --- | --- | --- |
+| **Two-Wheeler** | ₹3,500 | 10 riding lessons (30 min each) on a scooter + road signs class |
+| **Car Learner** | ₹7,500 | 20 driving lessons (45 min each) in a dual-control car, home pick-up, theory classes + 4 simulator sessions |
+| **Car + Licence** | ₹10,500 | Everything in Car Learner, plus licence form assistance, RTO test booking, and the school car on test day |
+| **Refresher** | ₹700 / lesson | 1-hour lesson for licence holders rebuilding driving confidence |
+
+### How Things Run Today (Problems to Solve)
+
+- **Learner enquiries**: Arrive via phone calls, walk-ins, and WhatsApp — and get forgotten
+- **Lesson timetable**: Written on a whiteboard and rearranged by phone every morning
+- **Learner progress**: Kept in the instructor's head and lost when instructors change
+- **Licence paperwork**: Photocopies in plastic folders, with RTO waiting periods and expiry dates easily missed
+- **Revenue & car costs**: Scattered across notebooks and messages with no clear financial picture
+
+---
+
+## Operational Scenarios & Target Product Scope
+
+These six real-world scenes define the functional requirements for the platform:
+
+### 1. A Nervous Beginner Calls — *Enquiries, Trials & Enrollment*
+A college student calls about scooter lessons, a nervous office worker asks for a car trial lesson first, and a father walks in to enroll his 18-year-old son.
+- Capture lead details once: contact info, vehicle type, existing learner's licence status, and preferred pick-up time/location
+- Convert trial learners directly into a full course without re-entering details
+- Collect ID, address proof, and photos once, with a mobile-signed enrollment form
+- Let any staff member search learners quickly and view their complete school history
+
+### 2. The 7 AM Rush — *Scheduling, Shifts & Attendance*
+At 7 AM Monday, 15 learners want a lesson before office or college, one instructor calls in sick, and one car is in the garage.
+- Support operating hours from **6:00 AM to 8:00 PM** across morning and evening instructor shifts
+- Handle **45-minute car lessons**, **30-minute scooter lessons**, home pick-up flags, and woman-instructor preferences
+- Allow learners to view open slots, book or reschedule lessons, and receive day-before reminders
+- Automatically count down course lessons (e.g., 20-lesson pack); cancellations **under 3 hours before** still consume a lesson
+- Charge extra lessons after course completion at a configured rate (e.g., ₹450/lesson)
+- **Strictly prevent double-booking** of the same instructor or the same vehicle at the same time
+
+### 3. Clutch, Brake & the Hill Start — *Progress, Practice Tests & Handoffs*
+A learner on lesson 12 of 20 struggles with reverse parking and hill starts while their instructor goes on leave; ten learners take their online learner's licence test next week.
+- Fast mobile post-lesson notes recording what was practised and skill ratings
+- Instant visibility into learner progress for any covering instructor — and for the parent paying for the course (unified account)
+- Mobile practice tests on road signs and traffic rules with readiness tracking ahead of the real learner's licence test
+
+### 4. From Learner's Licence to Test Day — *RTO Lifecycle Tracking*
+Most learners join without a licence. After receiving a learner's licence, they must wait **at least 30 days** before the RTO driving test, and the learner's licence **expires after 6 months**.
+- Track every learner end-to-end from documents collected through driving test passed
+- Proactive reminders so waiting periods and 6-month learner's licence expiries are never missed
+- Assign the learner the same car they practised in on test day
+- Automate follow-ups: failed test → extra lessons + retest booking; passed test → review request + next course offer
+
+### 5. "Car 7 Won't Start!" — *Fleet, Maintenance & Breakdowns*
+At 6:15 AM Car 7 won't start with a learner waiting at their gate, another car is due for service, a scooter's insurance expires next week, and a red-light fine arrives for an unknown driver.
+- Centralize vehicle papers, insurance, service schedules, and fuel costs with advance due-date reminders
+- Escalate breakdowns immediately to the right staff, reassign affected lessons to another vehicle, and notify learners in time
+- Trace every traffic fine back to whoever was driving at that time using lesson/trip history
+- Surface repeat-breakdown vehicles for the owner
+
+### 6. The Owner, at the End of the Month — *Billing, Payouts & Analytics*
+Revenue comes from course fees, extra lessons, licence services, and refresher lessons across **cash, card, and UPI**, with many learners paying half upfront and half before their test.
+- Clear **GST billing** separating government/RTO licence fees from the school's own service fees
+- Track partial payments, pending balances, and instructor payouts calculated by hours taught
+- **Today / This Week / This Month** owner dashboards covering income per course, running cost per vehicle, first-try pass rate, and enquiry-to-enrollment conversion — with shareable reports
 
 ---
 
@@ -22,10 +99,12 @@ FirstGear is a modular SaaS Driving School Management System foundation engineer
 
 FirstGear enforces **four** primary roles across both frontend navigation and backend authorization:
 
-1. **`admin_owner`** (Developer 1) — Admin / Owner
-2. **`office_staff`** (Developer 2) — Office Staff
-3. **`instructor`** (Developer 3) — Instructor
-4. **`learner_parent`** (Developer 4) — Learner / Parent
+| Role | Owner | Target Operational Responsibilities |
+| --- | --- | --- |
+| **`admin_owner`** | Developer 1 | User/role management, GST billing & payouts, fleet overview & breakdown costs, owner analytics & shareable reports, course/pricing settings |
+| **`office_staff`** | Developer 2 | Enquiries & trial conversions, learner KYC/documents, scheduling & reassignment, RTO pipeline & expiry alerts, payments & dues |
+| **`instructor`** | Developer 3 | Daily schedule & shift view, mobile post-lesson skill notes, readiness sign-off, vehicle breakdown/issue reporting |
+| **`learner_parent`** | Developer 4 | Self-service booking/rescheduling, day-before reminders, live progress & lesson balance, LL practice tests, invoices, test status & reviews |
 
 > **Design Rule**: Learner and Parent share **one** role (`learner_parent`), **one** account, **one** login flow, **one** permission set, and **one** dashboard. Do not add separate parent registration, authentication, roles, or progress-sharing links.
 
@@ -46,7 +125,7 @@ For full-stack local development with PostgreSQL:
 
 ```sql
 CREATE DATABASE firstgear_db;
-CREATE USER firstgear_user WITH PASSWORD 'your_strong_local_password';
+CREATE USER firstgear_user WITH LOGIN PASSWORD 'your_strong_local_password';
 GRANT ALL PRIVILEGES ON DATABASE firstgear_db TO firstgear_user;
 ```
 
@@ -55,10 +134,10 @@ GRANT ALL PRIVILEGES ON DATABASE firstgear_db TO firstgear_user;
 ```bash
 cd backend
 python3 -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
+source .venv/bin/activate   # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-cp .env.example .env
+cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env
 # Edit .env with your real DATABASE_URL, JWT_SECRET_KEY, and INITIAL_ADMIN_* values
 ```
 
@@ -90,7 +169,7 @@ In a second terminal:
 ```bash
 cd frontend
 npm install
-cp .env.example .env
+cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env
 # Ensure VITE_API_BASE_URL=http://localhost:8000/api/v1
 npm run dev
 ```
@@ -142,9 +221,10 @@ npm run build
 ## Troubleshooting
 
 - **`/api/v1/health/db` returns 503**: Confirm PostgreSQL is running, credentials in `backend/.env` match `DATABASE_URL`, and `psycopg[binary]` is installed.
-- **CORS error in browser**: Add your exact frontend origin (e.g., `http://localhost:5173`) to `CORS_ALLOWED_ORIGINS` in `backend/.env` and restart FastAPI.
+- **`role "firstgear_user" is not permitted to log in`**: Grant login permission in PostgreSQL as a superuser (`ALTER ROLE firstgear_user WITH LOGIN;`).
+- **CORS error in browser**: Add your exact frontend origin (e.g., `http://localhost:5173` or `http://127.0.0.1:5173`) to `CORS_ALLOWED_ORIGINS` in `backend/.env` and restart FastAPI.
 - **401 `TOKEN_EXPIRED` or `TOKEN_REVOKED`**: Sign in again to obtain a fresh access token.
-- **403 `FORBIDDEN`**: Verify your authenticated user role matches the route’s `require_roles(...)` guard.
+- **403 `FORBIDDEN`**: Verify your authenticated user role matches the route's `require_roles(...)` guard.
 - **Alembic migration conflict**: Never edit a merged migration. Pull `main` / `develop`, run `alembic heads`, and coordinate `down_revision` before merging.
 
 ---
