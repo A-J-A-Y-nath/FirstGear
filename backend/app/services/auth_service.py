@@ -13,7 +13,7 @@ from app.core.roles import UserRole
 from app.core.security import create_access_token, verify_password
 from app.models.revoked_token import RevokedToken
 from app.models.user import User
-from app.schemas.auth import SetupAdminRequest, TokenResponse
+from app.schemas.auth import RegisterRequest, SetupAdminRequest, TokenResponse
 from app.schemas.user import UserCreate
 from app.services.user_service import count_admins, create_user, get_user_by_email, to_user_read
 from app.utils.datetime import utc_now
@@ -95,4 +95,31 @@ def setup_initial_admin(db: Session, payload: SetupAdminRequest) -> User:
             password=payload.password,
             role=UserRole.ADMIN_OWNER,
         ),
+    )
+
+
+def register_learner_parent(db: Session, payload: RegisterRequest) -> TokenResponse:
+    """Public self-registration strictly creating a unified Learner/Parent account."""
+    user = create_user(
+        db,
+        UserCreate(
+            email=payload.email,
+            full_name=payload.full_name,
+            password=payload.password,
+            role=UserRole.LEARNER_PARENT,
+        ),
+    )
+    user.last_login_at = utc_now()
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+
+    settings = get_settings()
+    token, _jti, _expires_at = create_access_token(user.id, user.role)
+
+    return TokenResponse(
+        access_token=token,
+        token_type="bearer",
+        expires_in=settings.jwt_access_token_expire_minutes * 60,
+        user=to_user_read(user),
     )

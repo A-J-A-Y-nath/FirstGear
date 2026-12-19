@@ -12,13 +12,19 @@ from app.db.session import get_db
 from app.models.user import User
 from app.schemas.auth import (
     LoginRequest,
+    RegisterRequest,
     SetupAdminRequest,
     SetupStatusResponse,
     TokenResponse,
     UserRead,
 )
 from app.schemas.common import ApiResponse
-from app.services.auth_service import authenticate_user, revoke_token, setup_initial_admin
+from app.services.auth_service import (
+    authenticate_user,
+    register_learner_parent,
+    revoke_token,
+    setup_initial_admin,
+)
 from app.services.user_service import count_admins, to_user_read
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -49,6 +55,27 @@ def claim_initial_admin(
     return ApiResponse(
         data=to_user_read(user),
         message="Initial Admin/Owner account created. You can now sign in.",
+    )
+
+
+@router.post(
+    "/register",
+    response_model=ApiResponse[TokenResponse],
+    status_code=status.HTTP_201_CREATED,
+)
+def register(
+    payload: RegisterRequest,
+    db: Session = Depends(get_db),
+) -> ApiResponse[TokenResponse]:
+    """Public signup creating a unified Learner/Parent account only.
+
+    Privileged roles (Admin/Owner, Office Staff, Instructor) must be provisioned
+    by an Admin/Owner via /api/v1/admin/users.
+    """
+    token_data = register_learner_parent(db, payload)
+    return ApiResponse(
+        data=token_data,
+        message="Account created and signed in successfully.",
     )
 
 
