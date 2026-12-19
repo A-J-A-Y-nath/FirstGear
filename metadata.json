@@ -1,0 +1,6 @@
+{
+  "name": "FirstGear — Driving School Management System",
+  "description": "Modular SaaS Driving School Management System foundation featuring role-based authentication, dashboards for Admin/Owner, Office Staff, Instructor, and shared Learner/Parent accounts, FastAPI + PostgreSQL backend architecture, and a monochromatic royal purple design system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
