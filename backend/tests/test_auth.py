@@ -7,7 +7,7 @@ from app.core.roles import UserRole
 
 def test_login_me_and_logout_revocation(client: TestClient, create_test_user) -> None:
     create_test_user(
-        email="owner@firstgear.test",
+        email="owner@example.com",
         password="StrongPassword!123",
         role=UserRole.ADMIN_OWNER,
         full_name="Test Owner",
@@ -16,7 +16,7 @@ def test_login_me_and_logout_revocation(client: TestClient, create_test_user) ->
     # Wrong password rejected
     bad_login = client.post(
         "/api/v1/auth/login",
-        json={"email": "owner@firstgear.test", "password": "WrongPassword"},
+        json={"email": "owner@example.com", "password": "WrongPassword"},
     )
     assert bad_login.status_code == 401
     assert bad_login.json()["error"]["code"] == "INVALID_CREDENTIALS"
@@ -24,7 +24,7 @@ def test_login_me_and_logout_revocation(client: TestClient, create_test_user) ->
     # Valid login returns token and user profile
     login_resp = client.post(
         "/api/v1/auth/login",
-        json={"email": "owner@firstgear.test", "password": "StrongPassword!123"},
+        json={"email": "owner@example.com", "password": "StrongPassword!123"},
     )
     assert login_resp.status_code == 200
     token = login_resp.json()["data"]["access_token"]

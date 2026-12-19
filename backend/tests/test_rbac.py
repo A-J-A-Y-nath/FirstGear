@@ -13,15 +13,15 @@ def _login(client: TestClient, email: str, password: str) -> dict[str, str]:
 
 def test_role_boundaries(client: TestClient, create_test_user) -> None:
     password = "StrongPassword!123"
-    create_test_user("admin@fg.test", password, UserRole.ADMIN_OWNER)
-    create_test_user("staff@fg.test", password, UserRole.OFFICE_STAFF)
-    create_test_user("inst@fg.test", password, UserRole.INSTRUCTOR)
-    create_test_user("learner@fg.test", password, UserRole.LEARNER_PARENT)
+    create_test_user("admin@example.com", password, UserRole.ADMIN_OWNER)
+    create_test_user("staff@example.com", password, UserRole.OFFICE_STAFF)
+    create_test_user("inst@example.com", password, UserRole.INSTRUCTOR)
+    create_test_user("learner@example.com", password, UserRole.LEARNER_PARENT)
 
-    admin_headers = _login(client, "admin@fg.test", password)
-    staff_headers = _login(client, "staff@fg.test", password)
-    inst_headers = _login(client, "inst@fg.test", password)
-    learner_headers = _login(client, "learner@fg.test", password)
+    admin_headers = _login(client, "admin@example.com", password)
+    staff_headers = _login(client, "staff@example.com", password)
+    inst_headers = _login(client, "inst@example.com", password)
+    learner_headers = _login(client, "learner@example.com", password)
 
     # Admin can access all module overview endpoints
     assert client.get("/api/v1/admin/overview", headers=admin_headers).status_code == 200
