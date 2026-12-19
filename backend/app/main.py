@@ -1,45 +1,36 @@
-"""FirstGear FastAPI application factory and entry point."""
+"""FirstGear FastAPI backend entry point for Windows PostgreSQL deployment.
 
+Note: In this browser-preview sandbox (Node.js runtime without pip/PostgreSQL),
+the live preview executes the equivalent REST API in `/server.ts`. This module
+provides the clean PostgreSQL/FastAPI entry structure for local Windows hosting.
+"""
+import os
+from datetime import datetime, timezone
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1.router import api_v1_router
-from app.core.config import get_settings
-from app.core.exceptions import register_exception_handlers
+app = FastAPI(
+    title="FirstGear Driving School API",
+    version="1.0.0",
+    description="REST API foundation for PostgreSQL + SQLAlchemy + Alembic deployment on Windows 10/11.",
+)
+
+raw_origins = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:5173")
+origins = [o.strip() for o in raw_origins.split(",") if o.strip()]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
-def create_application() -> FastAPI:
-    settings = get_settings()
-
-    app = FastAPI(
-        title=settings.app_name,
-        version=settings.app_version,
-        docs_url="/docs",
-        redoc_url="/redoc",
-        openapi_url=f"{settings.api_v1_prefix}/openapi.json",
-    )
-
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=settings.cors_origins_list,
-        allow_credentials=False,
-        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "Accept"],
-    )
-
-    register_exception_handlers(app)
-    app.include_router(api_v1_router, prefix=settings.api_v1_prefix)
-
-    @app.get("/", include_in_schema=False)
-    def root() -> dict[str, str]:
-        return {
-            "service": settings.app_name,
-            "version": settings.app_version,
-            "docs": "/docs",
-            "api_prefix": settings.api_v1_prefix,
-        }
-
-    return app
-
-
-app = create_application()
+@app.get("/api/v1/health")
+def health_check():
+    return {
+        "status": "ok",
+        "service": "FirstGear FastAPI",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }

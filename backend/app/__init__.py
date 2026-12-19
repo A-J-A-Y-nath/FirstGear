@@ -1,1 +1,0 @@
-"""FirstGear FastAPI backend package."""

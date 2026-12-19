@@ -1,0 +1,465 @@
+{
+  "meta": {
+    "version": 1,
+    "ownerClaimed": false,
+    "demoSeeded": false,
+    "createdAt": "2026-12-19T16:50:18.074Z",
+    "updatedAt": "2026-12-19T16:50:18.076Z"
+  },
+  "settings": {
+    "schoolName": "FirstGear Driving School",
+    "tagline": "Structured two-wheeler, car, and licence training.",
+    "address": "124 MG Road, Indiranagar, Bengaluru 560038",
+    "phone": "+91 80 4123 5678",
+    "email": "admissions@firstgeardriving.local",
+    "website": "http://localhost:3000",
+    "operatingStartHour": 6,
+    "operatingEndHour": 20,
+    "workingDays": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "carLessonMinutes": 45,
+    "scooterLessonMinutes": 30,
+    "cancellationWindowHours": 3,
+    "reservationHoldMinutes": 120,
+    "minLlWaitingDays": 30,
+    "llValidityMonths": 6,
+    "minAgeTwoWheelerGearless": 16,
+    "minAgeTwoWheelerGeared": 18,
+    "minAgeCar": 18,
+    "gstEnabled": false,
+    "gstRatePercent": 0,
+    "gstNumber": "",
+    "invoicePrefix": "FG",
+    "nextInvoiceSeq": 1001,
+    "expiryWarningDays": 30,
+    "smtpConfigured": false,
+    "smtpHost": "",
+    "smtpFromEmail": "noreply@firstgear.local",
+    "onlineGatewayProvider": "",
+    "onlineGatewayEnabled": false,
+    "updatedAt": "2026-12-19T16:50:18.074Z"
+  },
+  "users": [],
+  "revokedTokens": [],
+  "learnerProfiles": [],
+  "documents": [],
+  "enquiries": [],
+  "courses": [
+    {
+      "id": "course-two-wheeler",
+      "code": "TW-BASIC",
+      "name": "Two-Wheeler",
+      "description": "Balanced city riding fundamentals for gearless scooters with structured closed-track drills and road-sign preparation.",
+      "vehicleCategory": "TWO_WHEELER",
+      "price": 3500,
+      "lessonCount": 10,
+      "lessonDurationMinutes": 30,
+      "theorySessions": 1,
+      "simulatorSessions": 0,
+      "pickupAvailable": false,
+      "includesLicenceAssistance": false,
+      "inclusions": [
+        "10 scooter lessons of 30 minutes each",
+        "1 road-sign & traffic rules class",
+        "Helmet and dual-brake courtyard drills",
+        "Progress card across balance, braking, and turns"
+      ],
+      "isActive": true,
+      "isPerLesson": false,
+      "createdAt": "2026-12-19T16:50:18.074Z",
+      "updatedAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "id": "course-car-learner",
+      "code": "CAR-LRN",
+      "name": "Car Learner",
+      "description": "Complete dual-control car training covering clutch modulation, city traffic navigation, hill starts, and reverse parking.",
+      "vehicleCategory": "CAR",
+      "price": 7500,
+      "lessonCount": 20,
+      "lessonDurationMinutes": 45,
+      "theorySessions": 1,
+      "simulatorSessions": 4,
+      "pickupAvailable": true,
+      "includesLicenceAssistance": false,
+      "inclusions": [
+        "20 car lessons of 45 minutes each",
+        "Home pickup and drop within service zone",
+        "Classroom theory training session",
+        "4 driving simulator sessions"
+      ],
+      "isActive": true,
+      "isPerLesson": false,
+      "createdAt": "2026-12-19T16:50:18.074Z",
+      "updatedAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "id": "course-car-licence",
+      "code": "CAR-LIC",
+      "name": "Car + Licence",
+      "description": "End-to-end car training paired with document guidance, RTO test slot coordination, and a school vehicle on test day.",
+      "vehicleCategory": "CAR",
+      "price": 10500,
+      "lessonCount": 20,
+      "lessonDurationMinutes": 45,
+      "theorySessions": 1,
+      "simulatorSessions": 4,
+      "pickupAvailable": true,
+      "includesLicenceAssistance": true,
+      "inclusions": [
+        "Everything included in Car Learner",
+        "Licence application assistance",
+        "RTO driving test booking assistance",
+        "School car provided for the driving test"
+      ],
+      "isActive": true,
+      "isPerLesson": false,
+      "createdAt": "2026-12-19T16:50:18.074Z",
+      "updatedAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "id": "course-refresher",
+      "code": "REF-1HR",
+      "name": "Refresher",
+      "description": "Focused one-hour highway, parking, or traffic confidence sessions tailored for licensed drivers returning to the road.",
+      "vehicleCategory": "CAR",
+      "price": 700,
+      "lessonCount": 1,
+      "lessonDurationMinutes": 60,
+      "theorySessions": 0,
+      "simulatorSessions": 0,
+      "pickupAvailable": true,
+      "includesLicenceAssistance": false,
+      "inclusions": [
+        "1-hour practical lesson per booking",
+        "Tailored focus: traffic, highways, or tight parking",
+        "Licensed drivers with an existing permit",
+        "Home pickup option subject to instructor schedule"
+      ],
+      "isActive": true,
+      "isPerLesson": true,
+      "createdAt": "2026-12-19T16:50:18.074Z",
+      "updatedAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "id": "course-trial",
+      "code": "TRIAL-30",
+      "name": "Trial Lesson",
+      "description": "Single introductory assessment drive to evaluate comfort level before enrolling in a full training package.",
+      "vehicleCategory": "BOTH",
+      "price": 400,
+      "lessonCount": 1,
+      "lessonDurationMinutes": 30,
+      "theorySessions": 0,
+      "simulatorSessions": 0,
+      "pickupAvailable": false,
+      "includesLicenceAssistance": false,
+      "inclusions": [
+        "1 supervised 30-minute assessment lesson",
+        "Instructor recommendation on suitable package",
+        "Available for scooter or car learners"
+      ],
+      "isActive": true,
+      "isPerLesson": true,
+      "createdAt": "2026-12-19T16:50:18.074Z",
+      "updatedAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "id": "course-extra",
+      "code": "EXTRA-45",
+      "name": "Extra Lesson",
+      "description": "Additional practical lesson credit for extra practice before or after an RTO driving test.",
+      "vehicleCategory": "CAR",
+      "price": 550,
+      "lessonCount": 1,
+      "lessonDurationMinutes": 45,
+      "theorySessions": 0,
+      "simulatorSessions": 0,
+      "pickupAvailable": false,
+      "includesLicenceAssistance": false,
+      "inclusions": [
+        "1 extra 45-minute practical car lesson",
+        "Targeted practice on weak skill categories",
+        "Recommended for RTO retest preparation"
+      ],
+      "isActive": true,
+      "isPerLesson": true,
+      "createdAt": "2026-12-19T16:50:18.074Z",
+      "updatedAt": "2026-12-19T16:50:18.074Z"
+    }
+  ],
+  "enrollments": [],
+  "vehicles": [],
+  "vehicleMaintenance": [],
+  "vehicleFines": [],
+  "instructorLeaves": [],
+  "bookings": [],
+  "lessonRecords": [],
+  "theorySimSessions": [],
+  "practiceQuestions": [
+    {
+      "category": "Road Signs",
+      "signCode": "STOP",
+      "prompt": "What shape is a mandatory STOP sign on Indian roads?",
+      "options": [
+        "Triangle",
+        "Octagon",
+        "Circle",
+        "Rectangle"
+      ],
+      "correctIndex": 1,
+      "explanation": "A STOP sign is a red octagon so drivers can recognize it even from behind.",
+      "id": "pq-seed-1",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Road Signs",
+      "signCode": "GIVE_WAY",
+      "prompt": "What does an inverted red-bordered white triangle indicate?",
+      "options": [
+        "One way ahead",
+        "Give way / Yield",
+        "No parking",
+        "Hospital ahead"
+      ],
+      "correctIndex": 1,
+      "explanation": "An inverted triangle requires you to slow down and give way to traffic on the priority road.",
+      "id": "pq-seed-2",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Road Signs",
+      "signCode": "NO_ENTRY",
+      "prompt": "A circular sign with a red border and diagonal slash over a horn means:",
+      "options": [
+        "Blow horn continuously",
+        "Horn prohibited",
+        "Sound zone",
+        "School crossing"
+      ],
+      "correctIndex": 1,
+      "explanation": "A mandatory circular sign with a red slash over a horn designates a No Horn zone.",
+      "id": "pq-seed-3",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Road Signs",
+      "signCode": "PED_CROSS",
+      "prompt": "A red-bordered upright triangle with a pedestrian symbol indicates:",
+      "options": [
+        "No pedestrians allowed",
+        "Pedestrian crossing ahead",
+        "Bus stop ahead",
+        "Footpath ends"
+      ],
+      "correctIndex": 1,
+      "explanation": "Triangular signs are cautionary warnings; this warns of a pedestrian crossing ahead.",
+      "id": "pq-seed-4",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Road Signs",
+      "signCode": "ONE_WAY",
+      "prompt": "Blue circular signs generally communicate which type of road sign?",
+      "options": [
+        "Warning signs",
+        "Mandatory / Compulsory instructions",
+        "Informatory signs only",
+        "Road construction"
+      ],
+      "correctIndex": 1,
+      "explanation": "Blue circular signs specify mandatory actions such as Keep Left, Compulsory Turn Left, or Minimum Speed.",
+      "id": "pq-seed-5",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Road Signs",
+      "signCode": "SPEED_40",
+      "prompt": "What does a red circular sign displaying the number 40 indicate?",
+      "options": [
+        "Recommended speed 40 km/h",
+        "Minimum speed 40 km/h",
+        "Maximum speed limit 40 km/h",
+        "Distance 40 km"
+      ],
+      "correctIndex": 2,
+      "explanation": "A red-bordered circle with a speed figure prohibits exceeding that speed limit.",
+      "id": "pq-seed-6",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Road Signs",
+      "signCode": "NO_UTURN",
+      "prompt": "When you see a circular sign with a crossed U-turn arrow, you must:",
+      "options": [
+        "Slow down before turning",
+        "Not make a U-turn",
+        "Make a U-turn ahead",
+        "Stop immediately"
+      ],
+      "correctIndex": 1,
+      "explanation": "The crossed U-turn arrow is a prohibitory mandatory sign forbidding U-turns.",
+      "id": "pq-seed-7",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Traffic Rules",
+      "prompt": "On a two-way road without lane dividers, you should generally overtake another vehicle from which side?",
+      "options": [
+        "Left side",
+        "Right side",
+        "Either side depending on speed",
+        "Road shoulder"
+      ],
+      "correctIndex": 1,
+      "explanation": "In left-hand driving regions like India, overtaking is permitted only from the right side when safe.",
+      "id": "pq-seed-8",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Traffic Rules",
+      "prompt": "At an uncontrolled roundabout, which vehicle has the right of way?",
+      "options": [
+        "The fastest approaching vehicle",
+        "Vehicles already inside the roundabout coming from the right",
+        "Vehicles entering from the left",
+        "Larger commercial vehicles"
+      ],
+      "correctIndex": 1,
+      "explanation": "Always yield to traffic already on the roundabout approaching from your right.",
+      "id": "pq-seed-9",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Traffic Rules",
+      "prompt": "What does a flashing amber traffic light indicate?",
+      "options": [
+        "Stop and turn off engine",
+        "Accelerate before it turns red",
+        "Slow down and proceed with caution",
+        "Road is closed"
+      ],
+      "correctIndex": 2,
+      "explanation": "Flashing amber signals drivers to reduce speed, check both ways, and proceed carefully.",
+      "id": "pq-seed-10",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Traffic Rules",
+      "prompt": "Which lane should a slow-moving vehicle occupy on a multi-lane road?",
+      "options": [
+        "Rightmost lane",
+        "Left lane",
+        "Center lane straddling",
+        "Opposite lane"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slow-moving vehicles keep to the left lane so faster traffic can overtake safely on the right.",
+      "id": "pq-seed-11",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Traffic Rules",
+      "prompt": "When a vehicle displays a red \"L\" plate, what does the law require?",
+      "options": [
+        "Drive only on highways",
+        "Accompanied by a person holding a valid permanent licence for that vehicle class",
+        "Use hazard lights constantly",
+        "No helmet is required"
+      ],
+      "correctIndex": 1,
+      "explanation": "A learner driver must display \"L\" plates and be accompanied by a licensed instructor/driver.",
+      "id": "pq-seed-12",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Safety",
+      "prompt": "What is the minimum safe braking practice when driving on wet or slippery roads?",
+      "options": [
+        "Brake hard at the last moment",
+        "Maintain longer following distance and apply progressive braking",
+        "Shift directly into neutral",
+        "Switch off headlights"
+      ],
+      "correctIndex": 1,
+      "explanation": "Longer stopping distance and smooth, progressive braking prevent skidding and aquaplaning.",
+      "id": "pq-seed-13",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Safety",
+      "prompt": "When an ambulance approaches from behind with its siren on, what should you do?",
+      "options": [
+        "Drive faster in front of it",
+        "Keep to the left and give a clear path",
+        "Stop in the middle of the lane",
+        "Block the right lane"
+      ],
+      "correctIndex": 1,
+      "explanation": "Emergency vehicles must be given unobstructed free passage by moving safely to the side.",
+      "id": "pq-seed-14",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Safety",
+      "prompt": "Before opening a parked car door toward the carriageway, what is the safest habit?",
+      "options": [
+        "Open it rapidly",
+        "Check mirrors and blind spot using your far hand (Dutch reach)",
+        "Honk twice first",
+        "Flash high beams"
+      ],
+      "correctIndex": 1,
+      "explanation": "Checking mirrors and shoulder over your right side prevents dooring cyclists and passing two-wheelers.",
+      "id": "pq-seed-15",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "category": "Traffic Rules",
+      "prompt": "What is the typical validity period of a Learner’s Licence (LL) in India before renewal?",
+      "options": [
+        "1 month",
+        "3 months",
+        "6 months",
+        "2 years"
+      ],
+      "correctIndex": 2,
+      "explanation": "Under standard Indian motor vehicle rules, a Learner’s Licence is valid for 6 months.",
+      "id": "pq-seed-16",
+      "isActive": true,
+      "createdAt": "2026-12-19T16:50:18.074Z"
+    }
+  ],
+  "practiceAttempts": [],
+  "rtoApplications": [],
+  "invoices": [],
+  "payments": [],
+  "refunds": [],
+  "instructorPayouts": [],
+  "notifications": [],
+  "supportTickets": [],
+  "complianceRecords": [],
+  "auditLogs": [],
+  "importHistory": []
+}
