@@ -8,6 +8,7 @@ import {AdminDashboardPage} from '../modules/admin/AdminDashboardPage';
 import {AdminUsersPage} from '../modules/admin/AdminUsersPage';
 import {InstructorDashboardPage} from '../modules/instructor/InstructorDashboardPage';
 import {LearnerParentDashboardPage} from '../modules/learner_parent/LearnerParentDashboardPage';
+import {PracticeTestsPage} from '../modules/learner_parent/PracticeTestsPage';
 import {OfficeStaffDashboardPage} from '../modules/office_staff/OfficeStaffDashboardPage';
 import {AccountPage} from '../pages/AccountPage';
 import {LoginPage} from '../pages/LoginPage';
@@ -256,6 +257,20 @@ export function AppRoutes() {
                 modulePath="frontend/src/modules/learner_parent"
                 backPath="/learner-parent/dashboard"
               />
+            </RoleGuard>
+          }
+        />
+                <Route
+          path="/learner-parent/practice-tests"
+          element={
+            <RoleGuard
+              allowedRoles={[
+                UserRole.LEARNER_PARENT,
+                UserRole.OFFICE_STAFF,
+                UserRole.ADMIN_OWNER,
+              ]}
+            >
+              <PracticeTestsPage />
             </RoleGuard>
           }
         />

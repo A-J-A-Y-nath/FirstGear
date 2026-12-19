@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends
 from app.api.deps import require_roles
 from app.core.roles import UserRole
 from app.models.user import User
+from app.modules.learner_parent.practice_tests_router import router as practice_tests_router
 from app.schemas.common import ApiResponse
 
 router = APIRouter(
@@ -31,3 +32,4 @@ def get_learner_parent_overview(
         },
         message="Learner/Parent module boundary verified.",
     )
+router.include_router(practice_tests_router)
