@@ -1,23 +1,64 @@
 import {useEffect, useState, type FormEvent} from 'react';
-import {Navigate, useNavigate} from 'react-router-dom';
-import {AlertCircle, CheckCircle2, Eye, EyeOff, Lock, Mail, User} from 'lucide-react';
+import {Link, Navigate, useLocation, useNavigate, useSearchParams} from 'react-router-dom';
+import {AlertCircle, ArrowLeft, CheckCircle2, Eye, EyeOff, Lock, Mail, User} from 'lucide-react';
 import {useAuth} from '../auth/useAuth';
 import {BrandLogo, Button, Input, StatusIndicator} from '../components/ui';
 import {getHomePathForRole} from '../config/roles';
+import heroDrivingImg from '../assets/images/hero_driving.jpg';
+import {
+  INTENT_LABELS,
+  isValidIntentKey,
+  resolveIntentDestination,
+  sanitizeInternalPath,
+  type PublicIntentKey,
+} from '../modules/public_site/routing';
 import {authService} from '../services/authService';
 import {healthService} from '../services/healthService';
 import type {NormalizedApiError} from '../types/api';
+import type {UserRole} from '../types/auth';
 
-const HERO_IMAGE_PATH = '/src/assets/images/firstgear_login_hero_1797664161990.jpg';
+interface LoginLocationState {
+  from?: string;
+  intent?: string;
+  intentLabel?: string;
+}
 
-export function LoginPage() {
+interface LoginPageProps {
+  initialMode?: 'login' | 'signup';
+}
+
+export function LoginPage({initialMode = 'login'}: LoginPageProps) {
   const {isAuthenticated, user, login, register, setupInitialAdmin, sessionNotice, clearSessionNotice} = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
 
-  const [mode, setMode] = useState<'login' | 'signup' | 'setup'>('login');
+  const locationState = (location.state as LoginLocationState | null) ?? null;
+  const rawIntent = locationState?.intent ?? searchParams.get('intent');
+  const preservedIntent: PublicIntentKey | null = isValidIntentKey(rawIntent) ? rawIntent : null;
+  const preservedIntentLabel =
+    preservedIntent ? INTENT_LABELS[preservedIntent].label : locationState?.intentLabel ?? null;
+  const preservedFrom = sanitizeInternalPath(locationState?.from);
+
+  const [mode, setMode] = useState<'login' | 'signup' | 'setup'>(initialMode);
   const [setupAllowed, setSetupAllowed] = useState(false);
   const [apiStatus, setApiStatus] = useState<'checking' | 'online' | 'offline'>('checking');
   const [heroError, setHeroError] = useState(false);
+
+  // Sync mode when switching directly between /login and /signup routes
+  useEffect(() => {
+    setMode((prev) => (prev === 'setup' ? prev : initialMode));
+  }, [initialMode]);
+
+  const resolvePostAuthPath = (role: UserRole): string => {
+    if (preservedIntent) {
+      return resolveIntentDestination(preservedIntent, role);
+    }
+    if (preservedFrom) {
+      return preservedFrom;
+    }
+    return getHomePathForRole(role);
+  };
 
   // Form states
   const [fullName, setFullName] = useState('');
@@ -40,7 +81,7 @@ export function LoginPage() {
         const setup = await authService.getSetupStatus();
         if (!active) return;
         setSetupAllowed(setup.setup_enabled);
-        if (setup.setup_enabled) {
+        if (setup.setup_enabled && initialMode === 'login' && !preservedIntent) {
           setMode('setup');
         }
       } catch {
@@ -54,7 +95,7 @@ export function LoginPage() {
   }, []);
 
   if (isAuthenticated && user) {
-    return <Navigate to={getHomePathForRole(user.role)} replace />;
+    return <Navigate to={resolvePostAuthPath(user.role)} replace />;
   }
 
   const handleLoginSubmit = async (event: FormEvent) => {
@@ -66,7 +107,7 @@ export function LoginPage() {
 
     try {
       const profile = await login({email: email.trim(), password});
-      navigate(getHomePathForRole(profile.role), {replace: true});
+      navigate(resolvePostAuthPath(profile.role), {replace: true});
     } catch (err) {
       const normalized = err as NormalizedApiError;
       setErrorMessage(normalized?.message || 'Sign-in failed. Please verify your credentials.');
@@ -93,7 +134,7 @@ export function LoginPage() {
         email: email.trim(),
         password,
       });
-      navigate(getHomePathForRole(profile.role), {replace: true});
+      navigate(resolvePostAuthPath(profile.role), {replace: true});
     } catch (err) {
       const normalized = err as NormalizedApiError;
       setErrorMessage(normalized?.message || 'Unable to create account. Please try again.');
@@ -134,9 +175,8 @@ export function LoginPage() {
       <div className="relative hidden lg:flex lg:col-span-5 xl:col-span-6 flex-col justify-between overflow-hidden bg-[#48235C] p-10 text-white">
         {!heroError && (
           <img
-            src={HERO_IMAGE_PATH}
-            alt="Modern driving school vehicle parked on a calm city street at twilight"
-            referrerPolicy="no-referrer"
+            src={heroDrivingImg}
+            alt="Modern driving school vehicle driving along a calm city avenue at twilight"
             onError={() => setHeroError(true)}
             className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
           />
@@ -174,11 +214,30 @@ export function LoginPage() {
       {/* Right form column */}
       <div className="firstgear-doodle-bg flex flex-col justify-center lg:col-span-7 xl:col-span-6 px-6 py-10 sm:px-12">
         <div className="mx-auto w-full max-w-md">
-          <div className="mb-8 lg:hidden">
+          <div className="mb-4 flex items-center justify-between">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6E3481] hover:text-[#48235C] transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              Back to FirstGear website
+            </Link>
+          </div>
+
+          <div className="mb-6 lg:hidden">
             <BrandLogo variant="dark" />
           </div>
 
           <div className="rounded-2xl border border-[#DFCEE9] bg-white/95 backdrop-blur-[2px] p-8 sm:p-10 shadow-[0_14px_40px_-18px_rgba(72,35,92,0.22),0_2px_8px_-2px_rgba(72,35,92,0.06)]">
+            {preservedIntentLabel && (
+              <div
+                className="mb-5 rounded-lg border border-[#E8DDF0] bg-[#F6ECFA] px-3.5 py-2.5 text-xs text-[#48235C]"
+                role="status"
+              >
+                Continue to <strong className="font-semibold">{preservedIntentLabel}</strong> after
+                signing in or creating your account.
+              </div>
+            )}
             <div className="mb-7 text-center">
               <h2 className="text-[26px] font-bold tracking-tight text-[#48235C] leading-tight">
                 {mode === 'setup'
@@ -353,9 +412,13 @@ export function LoginPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    setMode('login');
                     setErrorMessage(null);
                     setConfirmPassword('');
+                    setMode('login');
+                    navigate(
+                      preservedIntent ? `/login?intent=${encodeURIComponent(preservedIntent)}` : '/login',
+                      {state: locationState, replace: true},
+                    );
                   }}
                   className="w-full text-center text-xs font-medium text-[#6E3481] hover:text-[#48235C] cursor-pointer pt-1"
                 >
@@ -404,11 +467,15 @@ export function LoginPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    setMode('signup');
                     setErrorMessage(null);
                     setSuccessMessage(null);
                     setPassword('');
                     setConfirmPassword('');
+                    setMode('signup');
+                    navigate(
+                      preservedIntent ? `/signup?intent=${encodeURIComponent(preservedIntent)}` : '/signup',
+                      {state: locationState, replace: true},
+                    );
                   }}
                   className="w-full text-center text-xs font-medium text-[#6E3481] hover:text-[#48235C] cursor-pointer pt-1"
                 >
