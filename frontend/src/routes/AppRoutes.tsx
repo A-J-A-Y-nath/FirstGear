@@ -10,6 +10,10 @@ import {InstructorDashboardPage} from '../modules/instructor/InstructorDashboard
 import {LearnerParentDashboardPage} from '../modules/learner_parent/LearnerParentDashboardPage';
 import {PracticeTestsPage} from '../modules/learner_parent/PracticeTestsPage';
 import {OfficeStaffDashboardPage} from '../modules/office_staff/OfficeStaffDashboardPage';
+import {InstructorsPage} from '../modules/scheduling_fleet/InstructorsPage';
+import {LearnerAvailabilityPage} from '../modules/scheduling_fleet/LearnerAvailabilityPage';
+import {SchedulingCalendarPage} from '../modules/scheduling_fleet/SchedulingCalendarPage';
+import {VehiclesPage} from '../modules/scheduling_fleet/VehiclesPage';
 import {CoursesPage} from '../modules/student_enrollment/CoursesPage';
 import {DocumentsPage} from '../modules/student_enrollment/DocumentsPage';
 import {EnquiriesPage} from '../modules/student_enrollment/EnquiriesPage';
@@ -170,13 +174,52 @@ export function AppRoutes() {
           path="/office-staff/bookings"
           element={
             <RoleGuard allowedRoles={[UserRole.OFFICE_STAFF, UserRole.ADMIN_OWNER]}>
-              <ModulePlaceholderPage
-                title="Lesson Bookings"
-                description="Lesson slot scheduling, vehicle assignments, and instructor allocation."
-                owner="Developer 2 · Office Staff Module"
-                modulePath="frontend/src/modules/office_staff"
-                backPath="/office-staff/dashboard"
-              />
+              <SchedulingCalendarPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/scheduling/calendar"
+          element={
+            <RoleGuard
+              allowedRoles={[
+                UserRole.ADMIN_OWNER,
+                UserRole.OFFICE_STAFF,
+                UserRole.INSTRUCTOR,
+                UserRole.LEARNER_PARENT,
+              ]}
+            >
+              <SchedulingCalendarPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/scheduling/availability"
+          element={
+            <RoleGuard
+              allowedRoles={[UserRole.ADMIN_OWNER, UserRole.OFFICE_STAFF, UserRole.LEARNER_PARENT]}
+            >
+              <LearnerAvailabilityPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/scheduling/instructors"
+          element={
+            <RoleGuard
+              allowedRoles={[UserRole.ADMIN_OWNER, UserRole.OFFICE_STAFF, UserRole.INSTRUCTOR]}
+            >
+              <InstructorsPage />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/scheduling/vehicles"
+          element={
+            <RoleGuard
+              allowedRoles={[UserRole.ADMIN_OWNER, UserRole.OFFICE_STAFF, UserRole.INSTRUCTOR]}
+            >
+              <VehiclesPage />
             </RoleGuard>
           }
         />
@@ -208,13 +251,7 @@ export function AppRoutes() {
           path="/instructor/schedule"
           element={
             <RoleGuard allowedRoles={[UserRole.INSTRUCTOR, UserRole.ADMIN_OWNER]}>
-              <ModulePlaceholderPage
-                title="My Schedule"
-                description="Daily and weekly lesson calendar, pickup locations, and availability slots."
-                owner="Developer 3 · Instructor Module"
-                modulePath="frontend/src/modules/instructor"
-                backPath="/instructor/dashboard"
-              />
+              <SchedulingCalendarPage />
             </RoleGuard>
           }
         />
@@ -270,13 +307,7 @@ export function AppRoutes() {
           path="/learner-parent/lessons"
           element={
             <RoleGuard allowedRoles={[UserRole.LEARNER_PARENT, UserRole.ADMIN_OWNER]}>
-              <ModulePlaceholderPage
-                title="Upcoming Lessons"
-                description="Booked lesson dates, pickup details, and assigned instructor."
-                owner="Developer 4 · Learner/Parent Module"
-                modulePath="frontend/src/modules/learner_parent"
-                backPath="/learner-parent/dashboard"
-              />
+              <SchedulingCalendarPage />
             </RoleGuard>
           }
         />

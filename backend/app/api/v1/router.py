@@ -12,6 +12,7 @@ from app.modules.admin.router import router as admin_router
 from app.modules.instructor.router import router as instructor_router
 from app.modules.learner_parent.router import router as learner_parent_router
 from app.modules.office_staff.router import router as office_staff_router
+from app.modules.scheduling_fleet.router import router as scheduling_fleet_router
 from app.modules.student_enrollment.router import router as student_enrollment_router
 
 api_v1_router = APIRouter()
@@ -26,3 +27,4 @@ api_v1_router.include_router(office_staff_router)
 api_v1_router.include_router(instructor_router)
 api_v1_router.include_router(learner_parent_router)
 api_v1_router.include_router(student_enrollment_router)
+api_v1_router.include_router(scheduling_fleet_router)
