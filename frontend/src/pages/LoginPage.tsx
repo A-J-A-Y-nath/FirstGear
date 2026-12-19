@@ -11,10 +11,10 @@ import type {NormalizedApiError} from '../types/api';
 const HERO_IMAGE_PATH = '/src/assets/images/firstgear_login_hero_1797664161990.jpg';
 
 export function LoginPage() {
-  const {isAuthenticated, user, login, setupInitialAdmin, sessionNotice, clearSessionNotice} = useAuth();
+  const {isAuthenticated, user, login, register, setupInitialAdmin, sessionNotice, clearSessionNotice} = useAuth();
   const navigate = useNavigate();
 
-  const [mode, setMode] = useState<'login' | 'setup'>('login');
+  const [mode, setMode] = useState<'login' | 'signup' | 'setup'>('login');
   const [setupAllowed, setSetupAllowed] = useState(false);
   const [apiStatus, setApiStatus] = useState<'checking' | 'online' | 'offline'>('checking');
   const [heroError, setHeroError] = useState(false);
@@ -23,6 +23,7 @@ export function LoginPage() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -69,6 +70,33 @@ export function LoginPage() {
     } catch (err) {
       const normalized = err as NormalizedApiError;
       setErrorMessage(normalized?.message || 'Sign-in failed. Please verify your credentials.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleSignupSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    setErrorMessage(null);
+    setSuccessMessage(null);
+    clearSessionNotice();
+
+    if (password !== confirmPassword) {
+      setErrorMessage('Passwords do not match.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const profile = await register({
+        full_name: fullName.trim(),
+        email: email.trim(),
+        password,
+      });
+      navigate(getHomePathForRole(profile.role), {replace: true});
+    } catch (err) {
+      const normalized = err as NormalizedApiError;
+      setErrorMessage(normalized?.message || 'Unable to create account. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -153,7 +181,11 @@ export function LoginPage() {
           <div className="rounded-2xl border border-[#DFCEE9] bg-white/95 backdrop-blur-[2px] p-8 sm:p-10 shadow-[0_14px_40px_-18px_rgba(72,35,92,0.22),0_2px_8px_-2px_rgba(72,35,92,0.06)]">
             <div className="mb-7 text-center">
               <h2 className="text-[26px] font-bold tracking-tight text-[#48235C] leading-tight">
-                {mode === 'setup' ? 'Initialize Admin account' : 'Sign in'}
+                {mode === 'setup'
+                  ? 'Initialize Admin account'
+                  : mode === 'signup'
+                    ? 'Create account'
+                    : 'Sign in'}
               </h2>
               <div
                 className="mx-auto mt-3 h-1 w-10 rounded-full bg-gradient-to-r from-[#6E3481] to-[#A569BD]"
@@ -254,6 +286,82 @@ export function LoginPage() {
                   Already have an account? Sign in instead
                 </button>
               </form>
+            ) : mode === 'signup' ? (
+              <form onSubmit={handleSignupSubmit} className="space-y-4">
+                <Input
+                  label="Full name"
+                  type="text"
+                  name="full_name"
+                  required
+                  minLength={2}
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Rohan Kulkarni"
+                  leftAdornment={<User className="h-4 w-4" />}
+                />
+                <Input
+                  label="Email address"
+                  type="email"
+                  name="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  leftAdornment={<Mail className="h-4 w-4" />}
+                />
+                <Input
+                  label="Password"
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Minimum 8 characters"
+                  leftAdornment={<Lock className="h-4 w-4" />}
+                  rightAdornment={
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="p-1 text-[#7E668F] hover:text-[#48235C] cursor-pointer"
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  }
+                />
+                <Input
+                  label="Confirm password"
+                  type={showPassword ? 'text' : 'password'}
+                  name="confirm_password"
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Re-enter your password"
+                  helperText="Creates a unified Learner/Parent account. Staff and Instructor accounts are provisioned by an Admin/Owner."
+                  leftAdornment={<Lock className="h-4 w-4" />}
+                />
+
+                <Button type="submit" size="lg" className="w-full" isLoading={isSubmitting}>
+                  Create Learner / Parent account
+                </Button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode('login');
+                    setErrorMessage(null);
+                    setConfirmPassword('');
+                  }}
+                  className="w-full text-center text-xs font-medium text-[#6E3481] hover:text-[#48235C] cursor-pointer pt-1"
+                >
+                  Already have an account? Sign in
+                </button>
+              </form>
             ) : (
               <form onSubmit={handleLoginSubmit} className="space-y-4">
                 <Input
@@ -293,6 +401,20 @@ export function LoginPage() {
                   Sign in
                 </Button>
 
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode('signup');
+                    setErrorMessage(null);
+                    setSuccessMessage(null);
+                    setPassword('');
+                    setConfirmPassword('');
+                  }}
+                  className="w-full text-center text-xs font-medium text-[#6E3481] hover:text-[#48235C] cursor-pointer pt-1"
+                >
+                  New learner or parent? Create an account
+                </button>
+
                 {setupAllowed && (
                   <button
                     type="button"
@@ -300,7 +422,7 @@ export function LoginPage() {
                       setMode('setup');
                       setErrorMessage(null);
                     }}
-                    className="w-full text-center text-xs font-medium text-[#6E3481] hover:text-[#48235C] cursor-pointer pt-1"
+                    className="w-full text-center text-xs font-medium text-[#7E668F] hover:text-[#48235C] cursor-pointer"
                   >
                     First time here? Initialize Admin / Owner account
                   </button>

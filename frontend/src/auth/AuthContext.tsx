@@ -8,7 +8,7 @@ import {
 } from 'react';
 import {registerUnauthorizedHandler} from '../services/apiClient';
 import {authService} from '../services/authService';
-import type {AuthUser, LoginRequest, SetupAdminRequest} from '../types/auth';
+import type {AuthUser, LoginRequest, RegisterRequest, SetupAdminRequest} from '../types/auth';
 import {authTokenStore} from '../utils/storage';
 
 export interface AuthContextValue {
@@ -17,6 +17,7 @@ export interface AuthContextValue {
   isInitializing: boolean;
   sessionNotice: string | null;
   login: (credentials: LoginRequest) => Promise<AuthUser>;
+  register: (payload: RegisterRequest) => Promise<AuthUser>;
   setupInitialAdmin: (payload: SetupAdminRequest) => Promise<AuthUser>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<AuthUser | null>;
@@ -91,6 +92,15 @@ export function AuthProvider({children}: {children: ReactNode}) {
     return profile;
   }, []);
 
+  const register = useCallback(async (payload: RegisterRequest): Promise<AuthUser> => {
+    setSessionNotice(null);
+    const tokenData = await authService.register(payload);
+    authTokenStore.set(tokenData.access_token);
+    const profile = await authService.getCurrentUser();
+    setUser(profile);
+    return profile;
+  }, []);
+
   const setupInitialAdmin = useCallback(async (payload: SetupAdminRequest): Promise<AuthUser> => {
     setSessionNotice(null);
     return authService.setupInitialAdmin(payload);
@@ -115,12 +125,13 @@ export function AuthProvider({children}: {children: ReactNode}) {
       isInitializing,
       sessionNotice,
       login,
+      register,
       setupInitialAdmin,
       logout,
       refreshUser,
       clearSessionNotice: () => setSessionNotice(null),
     }),
-    [user, isInitializing, sessionNotice, login, setupInitialAdmin, logout, refreshUser],
+    [user, isInitializing, sessionNotice, login, register, setupInitialAdmin, logout, refreshUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
