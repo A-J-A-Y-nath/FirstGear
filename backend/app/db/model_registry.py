@@ -29,3 +29,19 @@ from app.modules.learner_parent.practice_test_models import (  # noqa: F401
     PracticeTestAttemptAnswer,
     PracticeTestTemplate,
 )
+from app.modules.scheduling_fleet.models import (  # noqa: F401
+    BookingChangeRequest,
+    BookingHistory,
+    BreakdownReassignmentProposal,
+    InstructorLeave,
+    InstructorProfile,
+    InstructorShift,
+    LearnerAvailabilityOverride,
+    LearnerAvailabilityRule,
+    LearnerSchedulingPreference,
+    LessonBooking,
+    Vehicle,
+    VehicleBreakdownReport,
+    VehicleFuelLog,
+    VehicleMaintenanceRecord,
+)
