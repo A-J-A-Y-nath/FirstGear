@@ -49,3 +49,39 @@ def test_unauthenticated_me_rejected(client: TestClient) -> None:
     resp = client.get("/api/v1/auth/me")
     assert resp.status_code == 401
     assert resp.json()["error"]["code"] == "AUTH_REQUIRED"
+
+
+def test_public_register_creates_learner_parent_only(client: TestClient) -> None:
+    # Even if a caller passes a privileged role, server forces learner_parent
+    reg_resp = client.post(
+        "/api/v1/auth/register",
+        json={
+            "full_name": "New Learner",
+            "email": "new.learner@example.com",
+            "password": "StrongPassword!123",
+            "role": "admin_owner",
+        },
+    )
+    assert reg_resp.status_code == 201, reg_resp.text
+    data = reg_resp.json()["data"]
+    assert data["user"]["role"] == "learner_parent"
+    token = data["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+
+    # Token works on /auth/me and is denied on /admin/overview
+    me_resp = client.get("/api/v1/auth/me", headers=headers)
+    assert me_resp.status_code == 200
+    assert me_resp.json()["data"]["role"] == "learner_parent"
+    assert client.get("/api/v1/admin/overview", headers=headers).status_code == 403
+
+    # Duplicate email returns 409
+    dup_resp = client.post(
+        "/api/v1/auth/register",
+        json={
+            "full_name": "Duplicate Learner",
+            "email": "new.learner@example.com",
+            "password": "StrongPassword!123",
+        },
+    )
+    assert dup_resp.status_code == 409
+    assert dup_resp.json()["error"]["code"] == "EMAIL_ALREADY_EXISTS"

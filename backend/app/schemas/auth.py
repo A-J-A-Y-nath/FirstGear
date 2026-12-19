@@ -20,6 +20,18 @@ class SetupAdminRequest(BaseModel):
     password: str = Field(min_length=8, max_length=128)
 
 
+class RegisterRequest(BaseModel):
+    """Public self-registration payload for unified Learner/Parent accounts.
+
+    Staff, Instructor, and Admin/Owner accounts cannot self-register; they must
+    be provisioned by an Admin/Owner.
+    """
+
+    full_name: str = Field(min_length=2, max_length=160)
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=128)
+
+
 class UserRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

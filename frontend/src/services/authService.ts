@@ -3,6 +3,7 @@ import type {ApiResponse} from '../types/api';
 import type {
   AuthUser,
   LoginRequest,
+  RegisterRequest,
   SetupAdminRequest,
   SetupStatus,
   TokenResponse,
@@ -16,6 +17,11 @@ export const authService = {
 
   async setupInitialAdmin(payload: SetupAdminRequest): Promise<AuthUser> {
     const response = await apiClient.post<ApiResponse<AuthUser>>('/auth/setup-admin', payload);
+    return response.data.data;
+  },
+
+  async register(payload: RegisterRequest): Promise<TokenResponse> {
+    const response = await apiClient.post<ApiResponse<TokenResponse>>('/auth/register', payload);
     return response.data.data;
   },
 
