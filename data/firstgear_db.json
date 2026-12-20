@@ -1,10 +1,10 @@
 {
   "meta": {
     "version": 1,
-    "ownerClaimed": false,
-    "demoSeeded": false,
+    "ownerClaimed": true,
+    "demoSeeded": true,
     "createdAt": "2026-12-19T16:50:18.074Z",
-    "updatedAt": "2026-12-19T16:50:18.076Z"
+    "updatedAt": "2026-12-20T04:27:04.800Z"
   },
   "settings": {
     "schoolName": "FirstGear Driving School",
@@ -36,7 +36,7 @@
     "gstRatePercent": 0,
     "gstNumber": "",
     "invoicePrefix": "FG",
-    "nextInvoiceSeq": 1001,
+    "nextInvoiceSeq": 1004,
     "expiryWarningDays": 30,
     "smtpConfigured": false,
     "smtpHost": "",
@@ -45,11 +45,541 @@
     "onlineGatewayEnabled": false,
     "updatedAt": "2026-12-19T16:50:18.074Z"
   },
-  "users": [],
-  "revokedTokens": [],
-  "learnerProfiles": [],
+  "users": [
+    {
+      "id": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "email": "owner@gmail.com",
+      "fullName": "car owner",
+      "phone": "1548796324",
+      "passwordHash": "scrypt:709fe782b4c8ec663d264882bd3c1d97:299053bc27090b30c426052f7cf1cc2870d0de71831902dfc1970d581e6b72616860a78c5eb995a32741f994e055df5bebd36b932790d25b2e8076a82e21969f",
+      "role": "OWNER",
+      "isActive": true,
+      "createdAt": "2026-12-20T03:32:41.017Z",
+      "updatedAt": "2026-12-20T03:32:41.017Z"
+    },
+    {
+      "id": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "email": "ajaynath@gmail.com",
+      "fullName": "M S AJAYNATH",
+      "phone": "8590861516",
+      "passwordHash": "scrypt:50c34cd84e9b0e666f3d74108a217e7e:5105e49f589ff0328511015cd4808ac7037a33f27fcbe25f6edeb88bbb9ec09847a34df468a11f438458428ea80810f4ae75fd2876e86f9c274546ebdcca9fd0",
+      "role": "LEARNER",
+      "isActive": true,
+      "createdAt": "2026-12-20T03:34:54.324Z",
+      "updatedAt": "2026-12-20T03:34:54.324Z"
+    },
+    {
+      "id": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "email": "instructer1@gmail.com",
+      "fullName": "Instructer1@gmail.com",
+      "phone": "8574963625",
+      "passwordHash": "scrypt:f8ed78f2e2df03c0bcdd1130b00821a0:066c75a5c9a688431875b2e8867f73a4fd99e702a663e899ccdf00b04806f1e1a7e5582d2c86092aa9ce5a81bffe19b85f3f598835ae673571141f9696d3a95e",
+      "role": "INSTRUCTOR",
+      "isActive": true,
+      "hourlyRate": 300,
+      "qualifications": "",
+      "specializations": [
+        "CAR"
+      ],
+      "shiftStart": "07:00",
+      "shiftEnd": "16:00",
+      "workingDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "createdAt": "2026-12-20T03:40:00.887Z",
+      "updatedAt": "2026-12-20T03:40:00.887Z"
+    },
+    {
+      "id": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "email": "staff1@gmail.com",
+      "fullName": "staff1",
+      "phone": "4758694152",
+      "passwordHash": "scrypt:da78fd3f451bff804736bbdcede9f4c9:eca79dd75b49a3c44b444ea8bf917c9e74126a19d08c50b0583841eb03840b9f55dd9630608bd333269f83dc8e0d39f7cffb8ee946b3a19118f5a78403d1cc89",
+      "role": "STAFF",
+      "isActive": true,
+      "qualifications": "",
+      "shiftStart": "07:00",
+      "shiftEnd": "16:00",
+      "workingDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "createdAt": "2026-12-20T03:42:09.114Z",
+      "updatedAt": "2026-12-20T03:42:09.114Z"
+    },
+    {
+      "id": "user-d25314ef-6f50-4f12-b47d-801f3cf39189",
+      "email": "jenin@gmail.com",
+      "fullName": "jenin",
+      "phone": "1234567890",
+      "passwordHash": "scrypt:7b2c379a9c1b837d8e3c9a796601c4a8:e27ab610b67fa962aad00d86736215c8bf5da3a4af4c311a8f4c67a2a88fc83104557283629a2b18281d394bef55252b0e43259328d86f10cc25aa106d5492c1",
+      "role": "LEARNER",
+      "isActive": true,
+      "createdAt": "2026-12-20T04:01:24.319Z",
+      "updatedAt": "2026-12-20T04:01:24.319Z"
+    },
+    {
+      "id": "demo-staff-1",
+      "email": "priya.office@demo.firstgear.local",
+      "fullName": "Priya Nair [Demo Staff]",
+      "phone": "+91 98000 11001",
+      "passwordHash": "scrypt:ba7a9e8736bd0e2d67f20533a50a148e:5af6fcf8547526eea221427abe964dcbde7be63086680257a5d90d489e84448258cb634e5cabc24e2115121426dc55df6612d8571c25292f5544f1bb50d227d0",
+      "role": "STAFF",
+      "isActive": true,
+      "shiftStart": "08:00",
+      "shiftEnd": "18:00",
+      "workingDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "isDemo": true,
+      "createdAt": "2026-12-20T04:25:48.798Z",
+      "updatedAt": "2026-12-20T04:25:48.921Z"
+    },
+    {
+      "id": "demo-inst-1",
+      "email": "arjun.inst@demo.firstgear.local",
+      "fullName": "Arjun Menon [Demo Instructor]",
+      "phone": "+91 98000 11002",
+      "passwordHash": "scrypt:ba7a9e8736bd0e2d67f20533a50a148e:5af6fcf8547526eea221427abe964dcbde7be63086680257a5d90d489e84448258cb634e5cabc24e2115121426dc55df6612d8571c25292f5544f1bb50d227d0",
+      "role": "INSTRUCTOR",
+      "isActive": true,
+      "hourlyRate": 350,
+      "qualifications": "LMV & MCWG Certified Trainer (8 yrs)",
+      "specializations": [
+        "CAR"
+      ],
+      "shiftStart": "06:00",
+      "shiftEnd": "14:00",
+      "workingDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "isDemo": true,
+      "createdAt": "2026-12-20T04:25:48.798Z",
+      "updatedAt": "2026-12-20T04:25:48.921Z"
+    },
+    {
+      "id": "demo-inst-2",
+      "email": "kavitha.inst@demo.firstgear.local",
+      "fullName": "Kavitha Rao [Demo Instructor]",
+      "phone": "+91 98000 11003",
+      "passwordHash": "scrypt:ba7a9e8736bd0e2d67f20533a50a148e:5af6fcf8547526eea221427abe964dcbde7be63086680257a5d90d489e84448258cb634e5cabc24e2115121426dc55df6612d8571c25292f5544f1bb50d227d0",
+      "role": "INSTRUCTOR",
+      "isActive": true,
+      "hourlyRate": 300,
+      "qualifications": "Two-Wheeler & Car Trainer (6 yrs)",
+      "specializations": [
+        "TWO_WHEELER",
+        "CAR"
+      ],
+      "shiftStart": "12:00",
+      "shiftEnd": "20:00",
+      "workingDays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "isDemo": true,
+      "createdAt": "2026-12-20T04:25:48.798Z",
+      "updatedAt": "2026-12-20T04:25:48.921Z"
+    },
+    {
+      "id": "demo-lrn-user-1",
+      "email": "rohan.learner@demo.firstgear.local",
+      "fullName": "Rohan Kulkarni [Demo Learner]",
+      "phone": "+91 98000 22001",
+      "passwordHash": "scrypt:ba7a9e8736bd0e2d67f20533a50a148e:5af6fcf8547526eea221427abe964dcbde7be63086680257a5d90d489e84448258cb634e5cabc24e2115121426dc55df6612d8571c25292f5544f1bb50d227d0",
+      "role": "LEARNER",
+      "isActive": true,
+      "isDemo": true,
+      "createdAt": "2026-12-20T04:25:48.798Z",
+      "updatedAt": "2026-12-20T04:25:48.921Z"
+    },
+    {
+      "id": "demo-lrn-user-2",
+      "email": "ananya.learner@demo.firstgear.local",
+      "fullName": "Ananya Sharma [Demo Learner]",
+      "phone": "+91 98000 22002",
+      "passwordHash": "scrypt:ba7a9e8736bd0e2d67f20533a50a148e:5af6fcf8547526eea221427abe964dcbde7be63086680257a5d90d489e84448258cb634e5cabc24e2115121426dc55df6612d8571c25292f5544f1bb50d227d0",
+      "role": "LEARNER",
+      "isActive": true,
+      "isDemo": true,
+      "createdAt": "2026-12-20T04:25:48.798Z",
+      "updatedAt": "2026-12-20T04:25:48.921Z"
+    },
+    {
+      "id": "demo-lrn-user-3",
+      "email": "meera.refresher@demo.firstgear.local",
+      "fullName": "Meera Deshmukh [Demo Learner]",
+      "phone": "+91 98000 22003",
+      "passwordHash": "scrypt:ba7a9e8736bd0e2d67f20533a50a148e:5af6fcf8547526eea221427abe964dcbde7be63086680257a5d90d489e84448258cb634e5cabc24e2115121426dc55df6612d8571c25292f5544f1bb50d227d0",
+      "role": "LEARNER",
+      "isActive": true,
+      "isDemo": true,
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-12-20T04:25:48.921Z"
+    }
+  ],
+  "revokedTokens": [
+    {
+      "jti": "01a33834-859a-4f74-af88-5b6ece9379e4",
+      "expiresAt": "2026-12-20T11:32:41.000Z"
+    },
+    {
+      "jti": "dfe17934-2be7-46ac-a621-e381601d235a",
+      "expiresAt": "2026-12-20T11:43:23.000Z"
+    },
+    {
+      "jti": "4b4967b4-0843-4b30-8df5-e63f12302cb6",
+      "expiresAt": "2026-12-20T11:46:16.000Z"
+    },
+    {
+      "jti": "f3d743a3-f72a-4fad-8982-531801b7c1e9",
+      "expiresAt": "2026-12-20T11:47:17.000Z"
+    },
+    {
+      "jti": "3827fdf7-82b9-41ce-b620-953e49740cac",
+      "expiresAt": "2026-12-20T11:53:13.000Z"
+    },
+    {
+      "jti": "7f026a21-6daf-43ed-b2ba-802ae4a35f99",
+      "expiresAt": "2026-12-20T12:01:24.000Z"
+    },
+    {
+      "jti": "eb1ba6dd-4d62-4e7f-ab4e-03728ec0a930",
+      "expiresAt": "2026-12-20T12:04:32.000Z"
+    },
+    {
+      "jti": "4835bb05-9797-411b-a71c-d41624d00d80",
+      "expiresAt": "2026-12-20T12:05:40.000Z"
+    },
+    {
+      "jti": "4ad74e65-b066-48e5-ab24-5b8b40e67fca",
+      "expiresAt": "2026-12-20T12:10:28.000Z"
+    }
+  ],
+  "learnerProfiles": [
+    {
+      "id": "lrn-e8610ff1-43ae-4bb6-b2ec-d19464af136a",
+      "userId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "dob": "2004-08-10",
+      "address": "abc house palakkad",
+      "emergencyContactName": "aju-2354676833",
+      "emergencyContactPhone": "8590861516",
+      "registrationStatus": "Approved",
+      "reviewedByUserId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "reviewedAt": "2026-12-20T03:34:54.324Z",
+      "eligibilityApproved": true,
+      "preferredVehicle": "CAR",
+      "preferredTiming": "MORNING 9-10",
+      "pickupLocation": "abc house palakkad",
+      "assignedStaffId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "sourceEnquiryId": "enq-9a9bf0e9-61de-4bd9-8901-d1bf13a0b811",
+      "createdAt": "2026-12-20T03:34:54.324Z",
+      "updatedAt": "2026-12-20T03:34:54.324Z",
+      "agreementAcceptedAt": "2026-12-20T03:43:30.245Z",
+      "agreementVersion": "v1.0"
+    },
+    {
+      "id": "lrn-ca560a16-9ea9-45ab-805c-6cff9983f58a",
+      "userId": "user-d25314ef-6f50-4f12-b47d-801f3cf39189",
+      "dob": "2004-06-08",
+      "address": "afdf a aagf",
+      "emergencyContactName": "as g",
+      "emergencyContactPhone": "458575489",
+      "registrationStatus": "Pending",
+      "eligibilityApproved": false,
+      "preferredVehicle": "CAR",
+      "createdAt": "2026-12-20T04:01:24.319Z",
+      "updatedAt": "2026-12-20T04:01:24.319Z",
+      "agreementAcceptedAt": "2026-12-20T04:01:32.823Z",
+      "agreementVersion": "v1.0"
+    },
+    {
+      "id": "demo-lrn-1",
+      "userId": "demo-lrn-user-1",
+      "dob": "2003-04-14",
+      "address": "42 12th Main, HAL 2nd Stage, Bengaluru",
+      "emergencyContactName": "Suresh Kulkarni",
+      "emergencyContactPhone": "+91 98000 22099",
+      "llNumber": "KA03-2026-004198",
+      "llIssueDate": "2026-11-10",
+      "llExpiryDate": "2027-05-09",
+      "registrationStatus": "Approved",
+      "reviewedByUserId": "demo-staff-1",
+      "reviewedAt": "2026-11-05",
+      "eligibilityApproved": true,
+      "agreementAcceptedAt": "2026-11-05",
+      "agreementVersion": "v1.0",
+      "preferredVehicle": "CAR",
+      "preferredTiming": "Morning (07:00–10:00)",
+      "pickupLocation": "HAL 2nd Stage Bus Stop",
+      "assignedStaffId": "demo-staff-1",
+      "isDemo": true,
+      "createdAt": "2026-11-04",
+      "updatedAt": "2026-12-20T04:25:48.798Z"
+    },
+    {
+      "id": "demo-lrn-2",
+      "userId": "demo-lrn-user-2",
+      "dob": "2007-08-22",
+      "address": "19 4th Cross, Koramangala, Bengaluru",
+      "emergencyContactName": "Meera Sharma",
+      "emergencyContactPhone": "+91 98000 22088",
+      "parentGuardianName": "Meera Sharma",
+      "parentGuardianPhone": "+91 98000 22088",
+      "parentGuardianRelation": "Mother",
+      "registrationStatus": "Approved",
+      "reviewedByUserId": "demo-staff-1",
+      "reviewedAt": "2026-12-08",
+      "eligibilityApproved": true,
+      "agreementAcceptedAt": "2026-12-08",
+      "agreementVersion": "v1.0",
+      "preferredVehicle": "TWO_WHEELER",
+      "preferredTiming": "Afternoon (14:00–17:00)",
+      "assignedStaffId": "demo-staff-1",
+      "isDemo": true,
+      "createdAt": "2026-12-06",
+      "updatedAt": "2026-12-20T04:25:48.798Z"
+    },
+    {
+      "id": "demo-lrn-3",
+      "userId": "demo-lrn-user-3",
+      "dob": "1994-06-18",
+      "address": "8 Baner Road, Near Balewadi High Street, Pune",
+      "emergencyContactName": "Siddharth Deshmukh",
+      "emergencyContactPhone": "+91 98000 22077",
+      "registrationStatus": "Approved",
+      "reviewedByUserId": "demo-staff-1",
+      "reviewedAt": "2026-12-01",
+      "eligibilityApproved": true,
+      "agreementAcceptedAt": "2026-12-01",
+      "agreementVersion": "v1.0",
+      "preferredVehicle": "CAR",
+      "preferredTiming": "Evening (17:00–19:00)",
+      "pickupLocation": "Baner Road Main Circle",
+      "assignedStaffId": "demo-staff-1",
+      "isDemo": true,
+      "createdAt": "2026-11-30",
+      "updatedAt": "2026-12-20T04:25:48.920Z"
+    }
+  ],
   "documents": [],
-  "enquiries": [],
+  "enquiries": [
+    {
+      "id": "enq-e76787d6-7718-4781-a483-905a3b8cd2d2",
+      "name": "prajil",
+      "phone": "7548961526",
+      "email": "prajil@gmail.com",
+      "dob": "2004-05-13",
+      "preferredVehicle": "CAR",
+      "courseId": "course-car-licence",
+      "llStatus": "None",
+      "preferredTiming": "morning 8-10",
+      "pickupLocation": "abc villa ",
+      "source": "Website",
+      "status": "New",
+      "history": [
+        {
+          "at": "2026-12-20T03:59:03.431Z",
+          "byUserId": "public",
+          "byName": "Website Visitor",
+          "note": "Enquiry submitted through public website.",
+          "statusTo": "New"
+        }
+      ],
+      "createdAt": "2026-12-20T03:59:03.431Z",
+      "updatedAt": "2026-12-20T03:59:03.431Z"
+    },
+    {
+      "id": "enq-9a9bf0e9-61de-4bd9-8901-d1bf13a0b811",
+      "name": "M S AJAYNATH",
+      "phone": "8590861516",
+      "email": "ajaynath@gmail.com",
+      "dob": "2004-08-10",
+      "preferredVehicle": "CAR",
+      "courseId": "course-car-learner",
+      "llStatus": "None",
+      "preferredTiming": "MORNING 9-10",
+      "pickupLocation": "abc house palakkad",
+      "source": "Website",
+      "status": "New",
+      "history": [
+        {
+          "at": "2026-12-20T03:48:28.964Z",
+          "byUserId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+          "byName": "staff1",
+          "note": "Status updated from Converted to Enrollment to New.",
+          "statusFrom": "Converted to Enrollment",
+          "statusTo": "New"
+        },
+        {
+          "at": "2026-12-20T03:34:54.324Z",
+          "byUserId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+          "byName": "car owner",
+          "note": "Converted to learner account and enrolled in Car Learner.",
+          "statusTo": "Converted to Enrollment"
+        },
+        {
+          "at": "2026-12-20T03:31:08.817Z",
+          "byUserId": "public",
+          "byName": "Website Visitor",
+          "note": "Enquiry submitted through public website.",
+          "statusTo": "New"
+        }
+      ],
+      "createdAt": "2026-12-20T03:31:08.817Z",
+      "updatedAt": "2026-12-20T03:48:28.964Z",
+      "convertedLearnerId": "lrn-e8610ff1-43ae-4bb6-b2ec-d19464af136a",
+      "convertedEnrollmentId": "enr-5c1a1503-f750-4f65-aedc-f13c49a4a297",
+      "followUpDate": "2026-12-20",
+      "followUpRemark": ""
+    },
+    {
+      "id": "demo-enq-1",
+      "name": "Vikram Joshi [Demo]",
+      "phone": "+91 98000 33001",
+      "email": "vikram@demo.firstgear.local",
+      "dob": "1999-11-05",
+      "preferredVehicle": "CAR",
+      "courseId": "course-car-licence",
+      "llStatus": "None",
+      "preferredTiming": "Morning",
+      "pickupLocation": "Domlur",
+      "source": "Website",
+      "notes": "Interested in weekend + morning slots.",
+      "assignedStaffId": "demo-staff-1",
+      "status": "New",
+      "followUpDate": "2026-12-20",
+      "followUpRemark": "Call to schedule trial drive.",
+      "history": [
+        {
+          "at": "2026-12-19",
+          "byUserId": "demo-staff-1",
+          "byName": "Priya Nair [Demo Staff]",
+          "note": "Enquiry received from website form."
+        }
+      ],
+      "isDemo": true,
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "demo-enq-2",
+      "name": "Sneha Reddy [Demo]",
+      "phone": "+91 98000 33002",
+      "preferredVehicle": "TWO_WHEELER",
+      "courseId": "course-two-wheeler",
+      "llStatus": "Applied",
+      "source": "Walk-in",
+      "assignedStaffId": "demo-staff-1",
+      "status": "Trial Scheduled",
+      "followUpDate": "2026-12-18",
+      "followUpRemark": "Confirm scooter helmet size before trial.",
+      "history": [
+        {
+          "at": "2026-12-17",
+          "byUserId": "demo-staff-1",
+          "byName": "Priya Nair [Demo Staff]",
+          "note": "Walked in at front desk."
+        }
+      ],
+      "isDemo": true,
+      "createdAt": "2026-12-17",
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "demo-enq-3",
+      "name": "Kabir Patil [Demo]",
+      "phone": "+91 98000 33003",
+      "email": "kabir.patil@demo.firstgear.local",
+      "dob": "2005-02-10",
+      "preferredVehicle": "CAR",
+      "courseId": "course-car-learner",
+      "llStatus": "None",
+      "preferredTiming": "Evening",
+      "pickupLocation": "Kothrud Depot",
+      "source": "WhatsApp",
+      "notes": "Requested woman instructor if available; nervous about hill start.",
+      "assignedStaffId": "demo-staff-1",
+      "status": "Contacted",
+      "followUpDate": "2026-12-19",
+      "followUpRemark": "Share evening slot availability and fee breakdown.",
+      "history": [
+        {
+          "at": "2026-12-18",
+          "byUserId": "demo-staff-1",
+          "byName": "Priya Nair [Demo Staff]",
+          "note": "WhatsApp inquiry received."
+        },
+        {
+          "at": "2026-12-19",
+          "byUserId": "demo-staff-1",
+          "byName": "Priya Nair [Demo Staff]",
+          "note": "Called; asked to follow up next day."
+        }
+      ],
+      "isDemo": true,
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "demo-enq-4",
+      "name": "Neha Gokhale [Demo]",
+      "phone": "+91 98000 33004",
+      "email": "neha.gokhale@demo.firstgear.local",
+      "dob": "1997-09-25",
+      "preferredVehicle": "CAR",
+      "courseId": "course-car-licence",
+      "llStatus": "Active",
+      "preferredTiming": "Morning",
+      "pickupLocation": "Aundh ITI Road",
+      "source": "Phone",
+      "notes": "Completed trial drive with great feedback; ready to enroll.",
+      "assignedStaffId": "demo-staff-1",
+      "status": "Trial Completed",
+      "followUpDate": "2026-12-20",
+      "followUpRemark": "Send enrollment & payment link.",
+      "history": [
+        {
+          "at": "2026-12-16",
+          "byUserId": "demo-staff-1",
+          "byName": "Priya Nair [Demo Staff]",
+          "note": "Phone inquiry logged."
+        },
+        {
+          "at": "2026-12-19",
+          "byUserId": "demo-inst-2",
+          "byName": "Kavitha Rao [Demo Instructor]",
+          "note": "Trial completed — comfortable with steering and braking."
+        }
+      ],
+      "isDemo": true,
+      "createdAt": "2026-12-16",
+      "updatedAt": "2026-12-19"
+    }
+  ],
   "courses": [
     {
       "id": "course-two-wheeler",
@@ -192,16 +722,439 @@
       "isPerLesson": true,
       "createdAt": "2026-12-19T16:50:18.074Z",
       "updatedAt": "2026-12-19T16:50:18.074Z"
+    },
+    {
+      "id": "course-fd54198a-310d-44c5-bc90-cc969d796340",
+      "code": "CAR123",
+      "name": "cardrive",
+      "description": "this is the new added course",
+      "vehicleCategory": "CAR",
+      "price": 5050,
+      "lessonCount": 20,
+      "lessonDurationMinutes": 45,
+      "theorySessions": 0,
+      "simulatorSessions": 0,
+      "pickupAvailable": false,
+      "includesLicenceAssistance": false,
+      "inclusions": [],
+      "isActive": true,
+      "isPerLesson": false,
+      "createdAt": "2026-12-20T03:36:15.234Z",
+      "updatedAt": "2026-12-20T03:36:15.234Z"
     }
   ],
-  "enrollments": [],
-  "vehicles": [],
-  "vehicleMaintenance": [],
-  "vehicleFines": [],
-  "instructorLeaves": [],
-  "bookings": [],
-  "lessonRecords": [],
-  "theorySimSessions": [],
+  "enrollments": [
+    {
+      "id": "enr-3e0d9d3a-74b4-455e-b5db-dbfb2b918507",
+      "learnerId": "lrn-ca560a16-9ea9-45ab-805c-6cff9983f58a",
+      "courseId": "course-car-learner",
+      "status": "Requested",
+      "includedLessons": 20,
+      "completedLessons": 0,
+      "remainingLessons": 20,
+      "extraLessons": 0,
+      "missedLessons": 0,
+      "cancelledCountedLessons": 0,
+      "agreementAcceptedAt": "2026-12-20T04:01:32.823Z",
+      "createdAt": "2026-12-20T04:01:32.823Z",
+      "updatedAt": "2026-12-20T04:01:32.823Z"
+    },
+    {
+      "id": "enr-b2f7cf79-abdf-4b09-85d3-ba0a74330637",
+      "learnerId": "lrn-e8610ff1-43ae-4bb6-b2ec-d19464af136a",
+      "courseId": "course-car-learner",
+      "status": "Requested",
+      "includedLessons": 20,
+      "completedLessons": 0,
+      "remainingLessons": 20,
+      "extraLessons": 0,
+      "missedLessons": 0,
+      "cancelledCountedLessons": 0,
+      "agreementAcceptedAt": "2026-12-20T03:43:30.245Z",
+      "createdAt": "2026-12-20T03:43:30.245Z",
+      "updatedAt": "2026-12-20T03:43:30.245Z"
+    },
+    {
+      "id": "enr-5c1a1503-f750-4f65-aedc-f13c49a4a297",
+      "learnerId": "lrn-e8610ff1-43ae-4bb6-b2ec-d19464af136a",
+      "courseId": "course-car-learner",
+      "enquiryId": "enq-9a9bf0e9-61de-4bd9-8901-d1bf13a0b811",
+      "status": "Active",
+      "includedLessons": 20,
+      "completedLessons": 0,
+      "remainingLessons": 20,
+      "extraLessons": 0,
+      "missedLessons": 0,
+      "cancelledCountedLessons": 0,
+      "startDate": "2026-12-20",
+      "createdAt": "2026-12-20T03:34:54.324Z",
+      "updatedAt": "2026-12-20T03:34:54.324Z"
+    },
+    {
+      "id": "demo-enr-1",
+      "learnerId": "demo-lrn-1",
+      "courseId": "course-car-licence",
+      "status": "Active",
+      "includedLessons": 20,
+      "completedLessons": 1,
+      "remainingLessons": 19,
+      "extraLessons": 0,
+      "missedLessons": 0,
+      "cancelledCountedLessons": 0,
+      "agreementAcceptedAt": "2026-11-05",
+      "startDate": "2026-11-10",
+      "isDemo": true,
+      "createdAt": "2026-11-05",
+      "updatedAt": "2026-12-20T04:25:48.798Z"
+    },
+    {
+      "id": "demo-enr-2",
+      "learnerId": "demo-lrn-2",
+      "courseId": "course-two-wheeler",
+      "status": "Active",
+      "includedLessons": 10,
+      "completedLessons": 0,
+      "remainingLessons": 10,
+      "extraLessons": 0,
+      "missedLessons": 0,
+      "cancelledCountedLessons": 0,
+      "agreementAcceptedAt": "2026-12-08",
+      "startDate": "2026-12-10",
+      "isDemo": true,
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-20T04:25:48.798Z"
+    },
+    {
+      "id": "demo-enr-3",
+      "learnerId": "demo-lrn-3",
+      "courseId": "course-refresher",
+      "status": "Active",
+      "includedLessons": 3,
+      "completedLessons": 1,
+      "remainingLessons": 2,
+      "extraLessons": 0,
+      "missedLessons": 0,
+      "cancelledCountedLessons": 0,
+      "agreementAcceptedAt": "2026-12-01",
+      "startDate": "2026-12-05",
+      "isDemo": true,
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-20T04:25:48.920Z"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "veh-44930999-ef4b-47a0-8a73-ffd9f41663ce",
+      "registrationNumber": "KL6745374",
+      "category": "CAR",
+      "make": "asdf",
+      "model": "jkllsd",
+      "year": 2025,
+      "fuelType": "Diesel",
+      "insuranceExpiry": "2027-06-30",
+      "pucExpiry": "2027-03-31",
+      "fitnessExpiry": "2028-12-31",
+      "odometerKm": 0,
+      "status": "Available",
+      "createdAt": "2026-12-20T03:51:29.291Z",
+      "updatedAt": "2026-12-20T03:51:29.291Z"
+    },
+    {
+      "id": "veh-16aa8723-34c6-4964-a0fe-ec12a3da72f5",
+      "registrationNumber": "KL674534353",
+      "category": "CAR",
+      "make": "qwewetret",
+      "model": "jkllsd",
+      "year": 2025,
+      "fuelType": "Diesel",
+      "insuranceExpiry": "2027-06-30",
+      "pucExpiry": "2027-03-31",
+      "fitnessExpiry": "2028-12-31",
+      "odometerKm": 0,
+      "status": "Under Review",
+      "createdAt": "2026-12-20T03:51:45.060Z",
+      "updatedAt": "2026-12-20T04:11:06.195Z",
+      "activeIssueId": "mnt-4e9e77c5-e565-4949-9af2-a37a1699b4bb"
+    },
+    {
+      "id": "demo-veh-1",
+      "registrationNumber": "KA-03-FG-1041",
+      "category": "CAR",
+      "make": "Maruti Suzuki",
+      "model": "Swift Dual-Control",
+      "year": 2024,
+      "fuelType": "Petrol",
+      "insuranceExpiry": "2027-06-28",
+      "pucExpiry": "2027-01-10",
+      "fitnessExpiry": "2027-11-05",
+      "odometerKm": 18420,
+      "status": "Available",
+      "isDemo": true,
+      "createdAt": "2026-12-20T04:25:48.798Z",
+      "updatedAt": "2026-12-20T04:25:48.798Z"
+    },
+    {
+      "id": "demo-veh-2",
+      "registrationNumber": "KA-03-FG-2088",
+      "category": "TWO_WHEELER",
+      "make": "Honda",
+      "model": "Activa 6G",
+      "year": 2025,
+      "fuelType": "Petrol",
+      "insuranceExpiry": "2027-09-26",
+      "pucExpiry": "2027-04-19",
+      "fitnessExpiry": "2028-03-14",
+      "odometerKm": 6210,
+      "status": "Available",
+      "isDemo": true,
+      "createdAt": "2026-12-20T04:25:48.798Z",
+      "updatedAt": "2026-12-20T04:25:48.798Z"
+    },
+    {
+      "id": "demo-veh-3",
+      "registrationNumber": "MH-12-FG-7707",
+      "category": "CAR",
+      "make": "Hyundai",
+      "model": "Grand i10 Dual-Control",
+      "year": 2023,
+      "fuelType": "CNG",
+      "insuranceExpiry": "2027-01-01",
+      "pucExpiry": "2027-01-29",
+      "fitnessExpiry": "2027-07-28",
+      "odometerKm": 31450,
+      "status": "Maintenance",
+      "activeIssueId": "demo-mnt-2",
+      "isDemo": true,
+      "createdAt": "2026-09-21",
+      "updatedAt": "2026-12-20T04:25:48.920Z"
+    },
+    {
+      "id": "demo-veh-4",
+      "registrationNumber": "MH-12-FG-3044",
+      "category": "TWO_WHEELER",
+      "make": "TVS",
+      "model": "Jupiter 125",
+      "year": 2024,
+      "fuelType": "Petrol",
+      "insuranceExpiry": "2026-12-27",
+      "pucExpiry": "2027-03-20",
+      "fitnessExpiry": "2028-01-04",
+      "odometerKm": 4820,
+      "status": "Available",
+      "isDemo": true,
+      "createdAt": "2026-10-21",
+      "updatedAt": "2026-12-20T04:25:48.920Z"
+    }
+  ],
+  "vehicleMaintenance": [
+    {
+      "id": "mnt-4e9e77c5-e565-4949-9af2-a37a1699b4bb",
+      "vehicleId": "veh-16aa8723-34c6-4964-a0fe-ec12a3da72f5",
+      "type": "Breakdown",
+      "title": "adfadf",
+      "description": "yrteun  erurt",
+      "cost": 0,
+      "date": "2026-12-08",
+      "status": "Under Review",
+      "reportedByUserId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "createdAt": "2026-12-20T04:11:06.195Z"
+    },
+    {
+      "id": "demo-mnt-1",
+      "vehicleId": "demo-veh-1",
+      "type": "Fuel",
+      "title": "Full Tank Refill",
+      "description": "Regular petrol refill",
+      "cost": 2800,
+      "odometerKm": 18400,
+      "date": "2026-12-16",
+      "status": "Resolved",
+      "reportedByUserId": "demo-inst-1",
+      "isDemo": true,
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "demo-mnt-2",
+      "vehicleId": "demo-veh-3",
+      "type": "Breakdown",
+      "title": "Battery failure — Car 7 will not start",
+      "description": "Starter cranking weak at 6:15 AM pickup; vehicle moved to garage for battery replacement.",
+      "cost": 4200,
+      "odometerKm": 31450,
+      "date": "2026-12-20",
+      "status": "Open",
+      "reportedByUserId": "demo-inst-1",
+      "isDemo": true,
+      "createdAt": "2026-12-20T04:25:48.920Z"
+    }
+  ],
+  "vehicleFines": [
+    {
+      "id": "demo-fine-1",
+      "vehicleId": "demo-veh-1",
+      "fineReference": "MH12-CHALLAN-90821",
+      "date": "2026-12-15",
+      "reason": "Signal jump at FC Road junction",
+      "amount": 1000,
+      "assignmentRef": "demo-bkg-1",
+      "responsibleInstructorId": "demo-inst-1",
+      "paymentStatus": "Unpaid",
+      "notes": "Verify dash/booking timing with assigned instructor before settlement.",
+      "createdAt": "2026-12-17"
+    }
+  ],
+  "instructorLeaves": [
+    {
+      "id": "demo-leave-1",
+      "instructorId": "demo-inst-2",
+      "date": "2026-12-23",
+      "startTime": "12:00",
+      "endTime": "16:00",
+      "reason": "Personal appointment",
+      "status": "Approved",
+      "createdAt": "2026-12-20T04:25:48.920Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "demo-bkg-1",
+      "enrollmentId": "demo-enr-1",
+      "learnerId": "demo-lrn-1",
+      "courseId": "course-car-licence",
+      "instructorId": "demo-inst-1",
+      "vehicleId": "demo-veh-1",
+      "date": "2026-12-18",
+      "startTime": "08:00",
+      "endTime": "08:45",
+      "durationMinutes": 45,
+      "pickupLocation": "HAL 2nd Stage Bus Stop",
+      "pickupRequested": true,
+      "status": "Completed",
+      "countedAgainstAllowance": true,
+      "createdByUserId": "demo-lrn-user-1",
+      "approvedByUserId": "demo-staff-1",
+      "approvedAt": "2026-12-17",
+      "isDemo": true,
+      "createdAt": "2026-12-17",
+      "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "demo-bkg-2",
+      "enrollmentId": "demo-enr-1",
+      "learnerId": "demo-lrn-1",
+      "courseId": "course-car-licence",
+      "instructorId": "demo-inst-1",
+      "vehicleId": "demo-veh-1",
+      "date": "2026-12-21",
+      "startTime": "08:00",
+      "endTime": "08:45",
+      "durationMinutes": 45,
+      "pickupLocation": "HAL 2nd Stage Bus Stop",
+      "pickupRequested": true,
+      "status": "Confirmed",
+      "countedAgainstAllowance": false,
+      "createdByUserId": "demo-lrn-user-1",
+      "approvedByUserId": "demo-staff-1",
+      "approvedAt": "2026-12-20",
+      "isDemo": true,
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20"
+    },
+    {
+      "id": "demo-bkg-3",
+      "enrollmentId": "demo-enr-2",
+      "learnerId": "demo-lrn-2",
+      "courseId": "course-two-wheeler",
+      "instructorId": "demo-inst-2",
+      "vehicleId": "demo-veh-2",
+      "date": "2026-12-21",
+      "startTime": "15:00",
+      "endTime": "15:30",
+      "durationMinutes": 30,
+      "pickupRequested": false,
+      "status": "Pending",
+      "reservationExpiresAt": "2026-12-20T06:25:48.870Z",
+      "countedAgainstAllowance": false,
+      "createdByUserId": "demo-lrn-user-2",
+      "isDemo": true,
+      "createdAt": "2026-12-20T04:25:48.798Z",
+      "updatedAt": "2026-12-20T04:25:48.798Z"
+    }
+  ],
+  "lessonRecords": [
+    {
+      "id": "demo-lr-1",
+      "bookingId": "demo-bkg-1",
+      "enrollmentId": "demo-enr-1",
+      "learnerId": "demo-lrn-1",
+      "instructorId": "demo-inst-1",
+      "vehicleId": "demo-veh-1",
+      "date": "2026-12-18",
+      "startTime": "08:00",
+      "endTime": "08:45",
+      "durationMinutes": 45,
+      "attendance": "Present",
+      "skillsPractised": [
+        "Steering",
+        "Clutch",
+        "Braking"
+      ],
+      "skillRatings": {
+        "Steering": "Good",
+        "Clutch": "Developing",
+        "Braking": "Good"
+      },
+      "overallPerformance": "Good",
+      "remarks": "Smooth lane discipline in morning traffic.",
+      "recommendedNextPractice": "Hill start and half-clutch balance.",
+      "isPublished": true,
+      "creditDeducted": true,
+      "history": [],
+      "recordedByUserId": "demo-inst-1",
+      "isDemo": true,
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18"
+    }
+  ],
+  "theorySimSessions": [
+    {
+      "id": "ts-81b44ec6-64ce-451c-a0b3-2141592eb09b",
+      "type": "Theory",
+      "title": "neww",
+      "courseCategory": "CAR",
+      "date": "2026-12-20",
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "trainerId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "learnerIds": [
+        "lrn-e8610ff1-43ae-4bb6-b2ec-d19464af136a"
+      ],
+      "attendance": {},
+      "remarks": {},
+      "status": "Scheduled",
+      "createdAt": "2026-12-20T03:49:07.316Z",
+      "updatedAt": "2026-12-20T03:49:07.316Z"
+    },
+    {
+      "id": "demo-ts-1",
+      "type": "Simulator",
+      "title": "Car Simulator Batch #1 – Junction Control",
+      "courseCategory": "CAR",
+      "date": "2026-12-22",
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "trainerId": "demo-inst-1",
+      "learnerIds": [
+        "demo-lrn-1"
+      ],
+      "attendance": {},
+      "remarks": {},
+      "status": "Scheduled",
+      "isDemo": true,
+      "createdAt": "2026-12-20T04:25:48.798Z",
+      "updatedAt": "2026-12-20T04:25:48.798Z"
+    }
+  ],
   "practiceQuestions": [
     {
       "category": "Road Signs",
@@ -451,15 +1404,1018 @@
       "createdAt": "2026-12-19T16:50:18.074Z"
     }
   ],
-  "practiceAttempts": [],
-  "rtoApplications": [],
-  "invoices": [],
-  "payments": [],
+  "practiceAttempts": [
+    {
+      "id": "att-53f028b3-246b-4a57-880d-c45ca5d02a4c",
+      "learnerId": "lrn-ca560a16-9ea9-45ab-805c-6cff9983f58a",
+      "userId": "user-d25314ef-6f50-4f12-b47d-801f3cf39189",
+      "startedAt": "2026-12-20T04:02:23.159Z",
+      "completedAt": "2026-12-20T04:02:44.366Z",
+      "durationSeconds": 21,
+      "totalQuestions": 12,
+      "correctCount": 3,
+      "scorePercent": 25,
+      "answers": [
+        {
+          "questionId": "pq-seed-1",
+          "selectedIndex": 0,
+          "isCorrect": false
+        },
+        {
+          "questionId": "pq-seed-2",
+          "selectedIndex": 0,
+          "isCorrect": false
+        },
+        {
+          "questionId": "pq-seed-3",
+          "selectedIndex": 2,
+          "isCorrect": false
+        },
+        {
+          "questionId": "pq-seed-4",
+          "selectedIndex": 2,
+          "isCorrect": false
+        },
+        {
+          "questionId": "pq-seed-5",
+          "selectedIndex": 3,
+          "isCorrect": false
+        },
+        {
+          "questionId": "pq-seed-6",
+          "selectedIndex": 2,
+          "isCorrect": true
+        },
+        {
+          "questionId": "pq-seed-7",
+          "selectedIndex": 3,
+          "isCorrect": false
+        },
+        {
+          "questionId": "pq-seed-8",
+          "selectedIndex": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "pq-seed-9",
+          "selectedIndex": 3,
+          "isCorrect": false
+        },
+        {
+          "questionId": "pq-seed-10",
+          "selectedIndex": 3,
+          "isCorrect": false
+        },
+        {
+          "questionId": "pq-seed-11",
+          "selectedIndex": 0,
+          "isCorrect": false
+        },
+        {
+          "questionId": "pq-seed-12",
+          "selectedIndex": 1,
+          "isCorrect": true
+        }
+      ]
+    },
+    {
+      "id": "demo-att-1",
+      "learnerId": "demo-lrn-1",
+      "userId": "demo-lrn-user-1",
+      "startedAt": "2026-12-17",
+      "completedAt": "2026-12-17",
+      "durationSeconds": 185,
+      "totalQuestions": 6,
+      "correctCount": 5,
+      "scorePercent": 83,
+      "answers": [
+        {
+          "questionId": "pq-seed-1",
+          "selectedIndex": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "pq-seed-2",
+          "selectedIndex": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "pq-seed-3",
+          "selectedIndex": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "pq-seed-4",
+          "selectedIndex": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "pq-seed-5",
+          "selectedIndex": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "pq-seed-6",
+          "selectedIndex": 3,
+          "isCorrect": false
+        }
+      ]
+    }
+  ],
+  "rtoApplications": [
+    {
+      "id": "rto-2a643211-7acf-47cd-8ad8-b7dd9066cb46",
+      "learnerId": "lrn-e8610ff1-43ae-4bb6-b2ec-d19464af136a",
+      "vehicleCategory": "CAR",
+      "applicationStatus": "LL Applied",
+      "llNumber": "kl12345675",
+      "llIssueDate": "2026-12-13",
+      "testDate": "",
+      "testTime": "",
+      "assignedInstructorId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "testVehicleId": "",
+      "result": "Pass",
+      "resultRemarks": "",
+      "licenceNumber": "ll1234546",
+      "extraLessonsRecommended": 0,
+      "llExpiryDate": "2027-06-13",
+      "attemptNumber": 1,
+      "history": [
+        {
+          "at": "2026-12-20T03:50:28.208Z",
+          "byUserId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+          "byName": "staff1",
+          "note": "RTO tracking record created (LL Applied)."
+        }
+      ],
+      "createdAt": "2026-12-20T03:50:28.208Z",
+      "updatedAt": "2026-12-20T03:50:28.208Z"
+    },
+    {
+      "id": "demo-rto-1",
+      "learnerId": "demo-lrn-1",
+      "enrollmentId": "demo-enr-1",
+      "vehicleCategory": "CAR",
+      "applicationStatus": "LL Issued",
+      "llAppliedDate": "2026-11-06",
+      "llNumber": "KA03-2026-004198",
+      "llIssueDate": "2026-11-10",
+      "llExpiryDate": "2027-05-09",
+      "attemptNumber": 1,
+      "result": "Pending",
+      "extraLessonsRecommended": 0,
+      "history": [
+        {
+          "at": "2026-11-10",
+          "byUserId": "demo-staff-1",
+          "byName": "Priya Nair [Demo Staff]",
+          "note": "LL issued and verified."
+        }
+      ],
+      "isDemo": true,
+      "createdAt": "2026-11-06",
+      "updatedAt": "2026-12-20T04:25:48.798Z"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "inv-1c1bddef-81e1-44c5-9a79-e34e776da631",
+      "invoiceNumber": "FG-2026-1001",
+      "learnerId": "lrn-e8610ff1-43ae-4bb6-b2ec-d19464af136a",
+      "enrollmentId": "enr-5c1a1503-f750-4f65-aedc-f13c49a4a297",
+      "issueDate": "2026-12-20",
+      "dueDate": "2026-12-27",
+      "lineItems": [
+        {
+          "id": "li-2a491bbe-577e-4b23-9978-9ebdeabb09a0",
+          "description": "Car Learner (CAR-LRN)",
+          "category": "School Fee",
+          "amount": 7500,
+          "taxable": true
+        }
+      ],
+      "schoolSubtotal": 7500,
+      "governmentFeesTotal": 0,
+      "gstRate": 0,
+      "gstAmount": 0,
+      "totalAmount": 7500,
+      "paidAmount": 7500,
+      "refundedAmount": 0,
+      "outstandingBalance": 0,
+      "status": "Paid",
+      "notes": "Auto-generated upon enrollment activation. Government/RTO pass-through fees are billed separately.",
+      "createdByUserId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "createdAt": "2026-12-20T03:36:28.176Z",
+      "updatedAt": "2026-12-20T03:43:57.405Z"
+    },
+    {
+      "id": "demo-inv-1",
+      "invoiceNumber": "FG-2026-1002",
+      "learnerId": "demo-lrn-1",
+      "enrollmentId": "demo-enr-1",
+      "issueDate": "2026-11-05",
+      "dueDate": "2026-11-15",
+      "lineItems": [
+        {
+          "id": "li-1",
+          "description": "Car + Licence Course Package",
+          "category": "School Fee",
+          "amount": 10500,
+          "taxable": true
+        },
+        {
+          "id": "li-2",
+          "description": "Official RTO Fee (Pass-through)",
+          "category": "Government/RTO Fee",
+          "amount": 950,
+          "taxable": false
+        }
+      ],
+      "schoolSubtotal": 10500,
+      "governmentFeesTotal": 950,
+      "gstRate": 0,
+      "gstAmount": 0,
+      "totalAmount": 11450,
+      "paidAmount": 6450,
+      "refundedAmount": 0,
+      "outstandingBalance": 5000,
+      "status": "Partially Paid",
+      "createdByUserId": "demo-staff-1",
+      "isDemo": true,
+      "createdAt": "2026-11-05",
+      "updatedAt": "2026-11-05"
+    },
+    {
+      "id": "demo-inv-2",
+      "invoiceNumber": "FG-2026-1003",
+      "learnerId": "demo-lrn-3",
+      "enrollmentId": "demo-enr-3",
+      "issueDate": "2026-12-05",
+      "dueDate": "2026-12-10",
+      "lineItems": [
+        {
+          "id": "demo-li-ref-1",
+          "description": "Refresher Course (3 × 1-hr lessons)",
+          "category": "Refresher",
+          "amount": 2100,
+          "taxable": true
+        }
+      ],
+      "schoolSubtotal": 2100,
+      "governmentFeesTotal": 0,
+      "gstRate": 0,
+      "gstAmount": 0,
+      "totalAmount": 2100,
+      "paidAmount": 2100,
+      "refundedAmount": 0,
+      "outstandingBalance": 0,
+      "status": "Paid",
+      "createdByUserId": "demo-staff-1",
+      "isDemo": true,
+      "createdAt": "2026-12-05",
+      "updatedAt": "2026-12-05"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-b29abfb1-1df7-4d8f-863b-5c8da45eb01f",
+      "invoiceId": "inv-1c1bddef-81e1-44c5-9a79-e34e776da631",
+      "learnerId": "lrn-e8610ff1-43ae-4bb6-b2ec-d19464af136a",
+      "amount": 7500,
+      "schoolPortion": 7500,
+      "governmentPortion": 0,
+      "paymentMethod": "Online Gateway",
+      "paymentDate": "2026-12-20",
+      "transactionReference": "ulwr2345",
+      "verificationStatus": "Verified",
+      "recordedByUserId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "notes": "",
+      "createdAt": "2026-12-20T03:43:57.405Z"
+    },
+    {
+      "id": "demo-pay-1",
+      "invoiceId": "demo-inv-1",
+      "learnerId": "demo-lrn-1",
+      "amount": 6450,
+      "schoolPortion": 5500,
+      "governmentPortion": 950,
+      "paymentMethod": "UPI",
+      "paymentDate": "2026-11-05",
+      "transactionReference": "DEMO-UPI-20261104",
+      "verificationStatus": "Verified",
+      "recordedByUserId": "demo-staff-1",
+      "notes": "Initial enrollment installment",
+      "isDemo": true,
+      "createdAt": "2026-11-05"
+    },
+    {
+      "id": "demo-pay-2",
+      "invoiceId": "demo-inv-2",
+      "learnerId": "demo-lrn-3",
+      "amount": 2100,
+      "schoolPortion": 2100,
+      "governmentPortion": 0,
+      "paymentMethod": "Cash",
+      "paymentDate": "2026-12-05",
+      "transactionReference": "DEMO-CASH-REF-2026",
+      "verificationStatus": "Verified",
+      "recordedByUserId": "demo-staff-1",
+      "notes": "Full refresher pack fee paid at front desk",
+      "isDemo": true,
+      "createdAt": "2026-12-05"
+    }
+  ],
   "refunds": [],
-  "instructorPayouts": [],
-  "notifications": [],
-  "supportTickets": [],
-  "complianceRecords": [],
-  "auditLogs": [],
+  "instructorPayouts": [
+    {
+      "id": "demo-pay-inst-1",
+      "instructorId": "demo-inst-1",
+      "periodStart": "2026-11-20",
+      "periodEnd": "2026-12-20",
+      "completedHours": 18,
+      "hourlyRate": 350,
+      "grossAmount": 6300,
+      "adjustmentAmount": 0,
+      "netAmount": 6300,
+      "status": "Draft",
+      "createdAt": "2026-12-20T04:25:48.920Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-17a4aac8-5bbd-46be-83aa-5ee8670fc05e",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "title": "Breakdown reported: KL674534353",
+      "message": "Instructer1@gmail.com reported \"adfadf\". Vehicle locked from new bookings. 0 booking(s) need review.",
+      "eventType": "vehicle_breakdown",
+      "channel": "in_app",
+      "isRead": false,
+      "relatedEntityType": "vehicle",
+      "relatedEntityId": "veh-16aa8723-34c6-4964-a0fe-ec12a3da72f5",
+      "createdAt": "2026-12-20T04:11:06.196Z"
+    },
+    {
+      "id": "ntf-9c54174e-c3e4-4246-87cc-d35260bdc92a",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "title": "Breakdown reported: KL674534353",
+      "message": "Instructer1@gmail.com reported \"adfadf\". Vehicle locked from new bookings. 0 booking(s) need review.",
+      "eventType": "vehicle_breakdown",
+      "channel": "in_app",
+      "isRead": false,
+      "relatedEntityType": "vehicle",
+      "relatedEntityId": "veh-16aa8723-34c6-4964-a0fe-ec12a3da72f5",
+      "createdAt": "2026-12-20T04:11:06.196Z"
+    },
+    {
+      "id": "ntf-ab010d98-9dd1-4ced-9eb1-8b887ef0e48e",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "title": "New learner registration pending",
+      "message": "jenin registered and awaits document verification and approval.",
+      "eventType": "registration_submitted",
+      "channel": "in_app",
+      "isRead": false,
+      "relatedEntityType": "learner",
+      "relatedEntityId": "lrn-ca560a16-9ea9-45ab-805c-6cff9983f58a",
+      "createdAt": "2026-12-20T04:01:24.449Z"
+    },
+    {
+      "id": "ntf-19453431-3685-485a-8564-2cffacbe1ed5",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "title": "New learner registration pending",
+      "message": "jenin registered and awaits document verification and approval.",
+      "eventType": "registration_submitted",
+      "channel": "in_app",
+      "isRead": false,
+      "relatedEntityType": "learner",
+      "relatedEntityId": "lrn-ca560a16-9ea9-45ab-805c-6cff9983f58a",
+      "createdAt": "2026-12-20T04:01:24.449Z"
+    },
+    {
+      "id": "ntf-8c6d9455-7c89-4bb4-9922-e36cba7b2fa2",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "title": "New website enquiry",
+      "message": "prajil (7548961526) submitted a Car enquiry.",
+      "eventType": "enquiry_new",
+      "channel": "in_app",
+      "isRead": false,
+      "relatedEntityType": "enquiry",
+      "relatedEntityId": "enq-e76787d6-7718-4781-a483-905a3b8cd2d2",
+      "createdAt": "2026-12-20T03:59:03.431Z"
+    },
+    {
+      "id": "ntf-2ffbce1c-d079-4ebd-9e5b-9da4df10bf7f",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "title": "New website enquiry",
+      "message": "prajil (7548961526) submitted a Car enquiry.",
+      "eventType": "enquiry_new",
+      "channel": "in_app",
+      "isRead": false,
+      "relatedEntityType": "enquiry",
+      "relatedEntityId": "enq-e76787d6-7718-4781-a483-905a3b8cd2d2",
+      "createdAt": "2026-12-20T03:59:03.431Z"
+    },
+    {
+      "id": "ntf-8149728e-d3a4-4953-92d9-fa1b617bf707",
+      "userId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "title": "Theory session scheduled",
+      "message": "neww on 2026-12-20 (11:00–12:00).",
+      "eventType": "theory_scheduled",
+      "channel": "in_app",
+      "isRead": false,
+      "relatedEntityType": "theory_session",
+      "relatedEntityId": "ts-81b44ec6-64ce-451c-a0b3-2141592eb09b",
+      "createdAt": "2026-12-20T03:49:07.316Z"
+    },
+    {
+      "id": "ntf-d3ce056d-190f-4b9f-98c2-2ef1a78cb4fa",
+      "userId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "title": "Online payment submitted for verification",
+      "message": "₹7,500 recorded against FG-2026-1001 (Online Gateway).",
+      "eventType": "payment_received",
+      "channel": "in_app",
+      "isRead": false,
+      "relatedEntityType": "invoice",
+      "relatedEntityId": "inv-1c1bddef-81e1-44c5-9a79-e34e776da631",
+      "createdAt": "2026-12-20T03:43:57.405Z"
+    },
+    {
+      "id": "ntf-67007056-2268-4b93-97a6-2328a80f421d",
+      "userId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "title": "Invoice FG-2026-1001 generated",
+      "message": "Total ₹7,500 (School: ₹7,500, Govt/RTO: ₹0, GST: ₹0).",
+      "eventType": "invoice_generated",
+      "channel": "in_app",
+      "isRead": false,
+      "relatedEntityType": "invoice",
+      "relatedEntityId": "inv-1c1bddef-81e1-44c5-9a79-e34e776da631",
+      "createdAt": "2026-12-20T03:36:28.394Z"
+    },
+    {
+      "id": "ntf-d36d02a0-df19-4c5f-a359-e1a334170304",
+      "userId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "title": "Welcome to FirstGear",
+      "message": "Your account and enrollment in Car Learner are active. Please sign in and accept your enrollment agreement.",
+      "eventType": "enrollment_created",
+      "channel": "in_app",
+      "isRead": false,
+      "relatedEntityType": "enrollment",
+      "relatedEntityId": "enr-5c1a1503-f750-4f65-aedc-f13c49a4a297",
+      "createdAt": "2026-12-20T03:34:54.423Z"
+    },
+    {
+      "id": "demo-ntf-1",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "title": "Car 7 breakdown reported",
+      "message": "MH-12-FG-7707 reported battery failure at 6:15 AM and is blocked for bookings.",
+      "eventType": "vehicle.breakdown",
+      "channel": "in_app",
+      "isRead": false,
+      "relatedEntityType": "vehicle",
+      "relatedEntityId": "demo-veh-3",
+      "createdAt": "2026-12-20T04:25:48.920Z"
+    }
+  ],
+  "supportTickets": [
+    {
+      "id": "demo-tkt-1",
+      "ticketNumber": "TKT-2026-1001",
+      "learnerId": "demo-lrn-1",
+      "userId": "demo-lrn-user-1",
+      "subject": "Confirm pickup point for next lesson",
+      "category": "Scheduling",
+      "description": "Can the instructor pick up from gate 2 instead of the main bus stop?",
+      "assignedStaffId": "demo-staff-1",
+      "status": "Open",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19"
+    },
+    {
+      "id": "demo-tkt-2",
+      "ticketNumber": "TKT-2026-1002",
+      "learnerId": "demo-lrn-2",
+      "userId": "demo-lrn-user-2",
+      "subject": "Requesting evening scooter slot next week",
+      "category": "Scheduling",
+      "description": "College exam ends at 3 PM next week. Can we shift bookings to 4:30 PM?",
+      "assignedStaffId": "demo-staff-1",
+      "status": "In Progress",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-20T04:25:48.920Z"
+    }
+  ],
+  "complianceRecords": [
+    {
+      "id": "demo-cmp-1",
+      "category": "PUC",
+      "title": "Swift KA-03-FG-1041 PUC Certificate",
+      "referenceNumber": "PUC-KA03-88912",
+      "relatedEntityType": "vehicle",
+      "relatedEntityId": "demo-veh-1",
+      "expiryDate": "2027-01-10",
+      "notes": "Renewal due soon",
+      "createdAt": "2026-12-20T04:25:48.798Z"
+    },
+    {
+      "id": "demo-cmp-2",
+      "category": "Vehicle Insurance",
+      "title": "TVS Jupiter MH-12-FG-3044 Insurance Renewal",
+      "referenceNumber": "INS-TVS-3044",
+      "relatedEntityType": "vehicle",
+      "relatedEntityId": "demo-veh-4",
+      "expiryDate": "2026-12-27",
+      "notes": "Due in 7 days — renew immediately.",
+      "createdAt": "2026-12-20T04:25:48.920Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-a361c174-f110-4681-b630-9a07ed7dba41",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "userName": "car owner",
+      "role": "OWNER",
+      "action": "USER_LOGIN",
+      "entityType": "user",
+      "entityId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T04:27:04.799Z"
+    },
+    {
+      "id": "aud-367f0f0d-964a-43ab-97ea-7ca0005f5495",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "userName": "car owner",
+      "role": "OWNER",
+      "action": "DEMO_DATA_LOADED",
+      "entityType": "system",
+      "entityId": "demo",
+      "oldValues": null,
+      "newValues": {
+        "note": "Explicit development demo dataset loaded"
+      },
+      "timestamp": "2026-12-20T04:25:48.871Z"
+    },
+    {
+      "id": "aud-6a451a04-73e6-463b-9c15-01c42c9afa04",
+      "userId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "userName": "Instructer1@gmail.com",
+      "role": "INSTRUCTOR",
+      "action": "USER_LOGOUT",
+      "entityType": "user",
+      "entityId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T04:11:19.301Z"
+    },
+    {
+      "id": "aud-b525399d-72ce-44d5-ba1c-d1eca6ccecf5",
+      "userId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "userName": "Instructer1@gmail.com",
+      "role": "INSTRUCTOR",
+      "action": "VEHICLE_BREAKDOWN_REPORTED",
+      "entityType": "vehicle",
+      "entityId": "veh-16aa8723-34c6-4964-a0fe-ec12a3da72f5",
+      "oldValues": null,
+      "newValues": {
+        "type": "Breakdown",
+        "title": "adfadf",
+        "cost": 0
+      },
+      "timestamp": "2026-12-20T04:11:06.196Z"
+    },
+    {
+      "id": "aud-528f7d86-c22b-4f65-9806-4391366f39f6",
+      "userId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "userName": "Instructer1@gmail.com",
+      "role": "INSTRUCTOR",
+      "action": "USER_LOGIN",
+      "entityType": "user",
+      "entityId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T04:10:28.284Z"
+    },
+    {
+      "id": "aud-d3222b5a-21a0-4b4f-bbc8-aa356fb2e54a",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "userName": "staff1",
+      "role": "STAFF",
+      "action": "USER_LOGOUT",
+      "entityType": "user",
+      "entityId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T04:10:06.724Z"
+    },
+    {
+      "id": "aud-8e169d59-85cc-4e8e-8af7-18001cd10c92",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "userName": "staff1",
+      "role": "STAFF",
+      "action": "USER_LOGIN",
+      "entityType": "user",
+      "entityId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T04:05:40.896Z"
+    },
+    {
+      "id": "aud-2527f708-44bd-42d5-8d6a-87958ba19797",
+      "userId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "userName": "M S AJAYNATH",
+      "role": "LEARNER",
+      "action": "USER_LOGOUT",
+      "entityType": "user",
+      "entityId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T04:05:15.858Z"
+    },
+    {
+      "id": "aud-22fa3797-f00e-4d58-b2ae-7379304c8805",
+      "userId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "userName": "M S AJAYNATH",
+      "role": "LEARNER",
+      "action": "USER_LOGIN",
+      "entityType": "user",
+      "entityId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T04:04:32.994Z"
+    },
+    {
+      "id": "aud-3eaf4909-430b-4549-b138-77405fde9dee",
+      "userId": "user-d25314ef-6f50-4f12-b47d-801f3cf39189",
+      "userName": "jenin",
+      "role": "LEARNER",
+      "action": "USER_LOGOUT",
+      "entityType": "user",
+      "entityId": "user-d25314ef-6f50-4f12-b47d-801f3cf39189",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T04:03:38.104Z"
+    },
+    {
+      "id": "aud-0153053e-375c-48c9-b8b8-2ecf157d11e1",
+      "userId": "user-d25314ef-6f50-4f12-b47d-801f3cf39189",
+      "userName": "jenin",
+      "role": "LEARNER",
+      "action": "ENROLLMENT_CREATED",
+      "entityType": "enrollment",
+      "entityId": "enr-3e0d9d3a-74b4-455e-b5db-dbfb2b918507",
+      "oldValues": null,
+      "newValues": {
+        "learnerId": "lrn-ca560a16-9ea9-45ab-805c-6cff9983f58a",
+        "courseId": "course-car-learner",
+        "status": "Requested"
+      },
+      "timestamp": "2026-12-20T04:01:32.823Z"
+    },
+    {
+      "id": "aud-a182f5ac-15b8-4a14-8c27-0de49feae3ec",
+      "userId": "user-d25314ef-6f50-4f12-b47d-801f3cf39189",
+      "userName": "jenin",
+      "role": "LEARNER",
+      "action": "LEARNER_SELF_REGISTERED",
+      "entityType": "learner",
+      "entityId": "lrn-ca560a16-9ea9-45ab-805c-6cff9983f58a",
+      "oldValues": null,
+      "newValues": {
+        "email": "jenin@gmail.com",
+        "registrationStatus": "Pending",
+        "eligibilityWarnings": []
+      },
+      "timestamp": "2026-12-20T04:01:24.449Z"
+    },
+    {
+      "id": "aud-d6f94c8a-56f4-4b26-9c61-5b5597af22c7",
+      "userId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "userName": "Instructer1@gmail.com",
+      "role": "INSTRUCTOR",
+      "action": "USER_LOGOUT",
+      "entityType": "user",
+      "entityId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T03:53:50.987Z"
+    },
+    {
+      "id": "aud-fafd4574-fb93-47f1-91bd-c62113a1413b",
+      "userId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "userName": "Instructer1@gmail.com",
+      "role": "INSTRUCTOR",
+      "action": "USER_LOGIN",
+      "entityType": "user",
+      "entityId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T03:53:13.720Z"
+    },
+    {
+      "id": "aud-2d1e0a13-1531-4022-ba5d-8a21f6632122",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "userName": "staff1",
+      "role": "STAFF",
+      "action": "USER_LOGOUT",
+      "entityType": "user",
+      "entityId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T03:52:33.404Z"
+    },
+    {
+      "id": "aud-a50f59bd-cd72-4bb9-93ff-49259fba9ce6",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "userName": "staff1",
+      "role": "STAFF",
+      "action": "PAYMENT_VERIFIED",
+      "entityType": "payment",
+      "entityId": "pay-b29abfb1-1df7-4d8f-863b-5c8da45eb01f",
+      "oldValues": null,
+      "newValues": {
+        "amount": 7500
+      },
+      "timestamp": "2026-12-20T03:52:08.733Z"
+    },
+    {
+      "id": "aud-037585b3-fd44-4dc3-b227-bcbe53ba71d1",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "userName": "staff1",
+      "role": "STAFF",
+      "action": "VEHICLE_CREATED",
+      "entityType": "vehicle",
+      "entityId": "veh-16aa8723-34c6-4964-a0fe-ec12a3da72f5",
+      "oldValues": null,
+      "newValues": {
+        "registrationNumber": "KL674534353",
+        "category": "CAR"
+      },
+      "timestamp": "2026-12-20T03:51:45.060Z"
+    },
+    {
+      "id": "aud-88b996d8-91d7-4a31-afa6-f73fca38761c",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "userName": "staff1",
+      "role": "STAFF",
+      "action": "VEHICLE_CREATED",
+      "entityType": "vehicle",
+      "entityId": "veh-44930999-ef4b-47a0-8a73-ffd9f41663ce",
+      "oldValues": null,
+      "newValues": {
+        "registrationNumber": "KL6745374",
+        "category": "CAR"
+      },
+      "timestamp": "2026-12-20T03:51:29.291Z"
+    },
+    {
+      "id": "aud-35612576-ddaf-4593-aaea-23e52676075f",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "userName": "staff1",
+      "role": "STAFF",
+      "action": "RTO_RECORD_CREATED",
+      "entityType": "rto",
+      "entityId": "rto-2a643211-7acf-47cd-8ad8-b7dd9066cb46",
+      "oldValues": null,
+      "newValues": {
+        "status": "LL Applied"
+      },
+      "timestamp": "2026-12-20T03:50:28.213Z"
+    },
+    {
+      "id": "aud-03a40b81-167f-426d-ab61-235b50a4cef0",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "userName": "staff1",
+      "role": "STAFF",
+      "action": "THEORY_SESSION_CREATED",
+      "entityType": "theory_session",
+      "entityId": "ts-81b44ec6-64ce-451c-a0b3-2141592eb09b",
+      "oldValues": null,
+      "newValues": {
+        "title": "neww",
+        "type": "Theory"
+      },
+      "timestamp": "2026-12-20T03:49:07.316Z"
+    },
+    {
+      "id": "aud-51a6d993-4d1e-48a3-82b2-e5bba1ca9424",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "userName": "staff1",
+      "role": "STAFF",
+      "action": "ENQUIRY_UPDATED",
+      "entityType": "enquiry",
+      "entityId": "enq-9a9bf0e9-61de-4bd9-8901-d1bf13a0b811",
+      "oldValues": {
+        "status": "Converted to Enrollment"
+      },
+      "newValues": {
+        "status": "New",
+        "followUpDate": "2026-12-20"
+      },
+      "timestamp": "2026-12-20T03:48:28.964Z"
+    },
+    {
+      "id": "aud-f2a38755-9276-47e1-b960-a94435329b67",
+      "userId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "userName": "staff1",
+      "role": "STAFF",
+      "action": "USER_LOGIN",
+      "entityType": "user",
+      "entityId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T03:47:17.158Z"
+    },
+    {
+      "id": "aud-9e82b65f-890b-4700-afe8-00a2312abd09",
+      "userId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "userName": "Instructer1@gmail.com",
+      "role": "INSTRUCTOR",
+      "action": "USER_LOGOUT",
+      "entityType": "user",
+      "entityId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T03:47:02.180Z"
+    },
+    {
+      "id": "aud-8133c1ed-9079-4075-b46b-fd3dce064424",
+      "userId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "userName": "Instructer1@gmail.com",
+      "role": "INSTRUCTOR",
+      "action": "USER_LOGIN",
+      "entityType": "user",
+      "entityId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T03:46:16.250Z"
+    },
+    {
+      "id": "aud-d1d0b77c-402e-4ea5-bf5b-c878e82b0f84",
+      "userId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "userName": "M S AJAYNATH",
+      "role": "LEARNER",
+      "action": "USER_LOGOUT",
+      "entityType": "user",
+      "entityId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T03:45:03.840Z"
+    },
+    {
+      "id": "aud-b81082b3-0c09-45ad-a36e-6b1193c6a736",
+      "userId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "userName": "M S AJAYNATH",
+      "role": "LEARNER",
+      "action": "PAYMENT_RECORDED",
+      "entityType": "payment",
+      "entityId": "pay-b29abfb1-1df7-4d8f-863b-5c8da45eb01f",
+      "oldValues": null,
+      "newValues": {
+        "invoiceNumber": "FG-2026-1001",
+        "amount": 7500,
+        "schoolPortion": 7500,
+        "governmentPortion": 0,
+        "method": "Online Gateway",
+        "verificationStatus": "Pending Verification"
+      },
+      "timestamp": "2026-12-20T03:43:57.405Z"
+    },
+    {
+      "id": "aud-17aaf308-d158-4d4f-bcf2-138d4307436c",
+      "userId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "userName": "M S AJAYNATH",
+      "role": "LEARNER",
+      "action": "ENROLLMENT_CREATED",
+      "entityType": "enrollment",
+      "entityId": "enr-b2f7cf79-abdf-4b09-85d3-ba0a74330637",
+      "oldValues": null,
+      "newValues": {
+        "learnerId": "lrn-e8610ff1-43ae-4bb6-b2ec-d19464af136a",
+        "courseId": "course-car-learner",
+        "status": "Requested"
+      },
+      "timestamp": "2026-12-20T03:43:30.245Z"
+    },
+    {
+      "id": "aud-4b92fae9-310f-4225-95ff-8cacc75d1060",
+      "userId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "userName": "M S AJAYNATH",
+      "role": "LEARNER",
+      "action": "USER_LOGIN",
+      "entityType": "user",
+      "entityId": "user-42f432f7-6b3d-46a0-880c-9068242e12a0",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T03:43:23.545Z"
+    },
+    {
+      "id": "aud-bf1227f4-ec84-4abd-81ca-a108b08d26ce",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "userName": "car owner",
+      "role": "OWNER",
+      "action": "USER_LOGOUT",
+      "entityType": "user",
+      "entityId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "oldValues": null,
+      "newValues": null,
+      "timestamp": "2026-12-20T03:42:40.063Z"
+    },
+    {
+      "id": "aud-38e2886f-17bc-4283-8586-cc52489ac72f",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "userName": "car owner",
+      "role": "OWNER",
+      "action": "USER_CREATED",
+      "entityType": "user",
+      "entityId": "user-3873adfe-44b8-4161-ab25-b8da6cc0d98c",
+      "oldValues": null,
+      "newValues": {
+        "email": "staff1@gmail.com",
+        "role": "STAFF"
+      },
+      "timestamp": "2026-12-20T03:42:09.190Z"
+    },
+    {
+      "id": "aud-d5196e78-2152-4daa-a0e8-acf0546627c4",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "userName": "car owner",
+      "role": "OWNER",
+      "action": "USER_CREATED",
+      "entityType": "user",
+      "entityId": "user-2e5cf892-8dae-40f3-a3e4-a78dce5f36da",
+      "oldValues": null,
+      "newValues": {
+        "email": "instructer1@gmail.com",
+        "role": "INSTRUCTOR",
+        "hourlyRate": 300
+      },
+      "timestamp": "2026-12-20T03:40:00.987Z"
+    },
+    {
+      "id": "aud-9e11fd3b-9287-4cc9-8684-9e6c2377b72b",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "userName": "car owner",
+      "role": "OWNER",
+      "action": "INVOICE_CREATED",
+      "entityType": "invoice",
+      "entityId": "inv-1c1bddef-81e1-44c5-9a79-e34e776da631",
+      "oldValues": null,
+      "newValues": {
+        "invoiceNumber": "FG-2026-1001",
+        "enrollmentId": "enr-5c1a1503-f750-4f65-aedc-f13c49a4a297",
+        "schoolSubtotal": 7500,
+        "governmentFeesTotal": 0,
+        "gstAmount": 0,
+        "totalAmount": 7500,
+        "autoGenerated": true
+      },
+      "timestamp": "2026-12-20T03:36:28.394Z"
+    },
+    {
+      "id": "aud-b3053a3b-9a7e-4cbf-bb47-a070f474ee25",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "userName": "car owner",
+      "role": "OWNER",
+      "action": "COURSE_CREATED",
+      "entityType": "course",
+      "entityId": "course-fd54198a-310d-44c5-bc90-cc969d796340",
+      "oldValues": null,
+      "newValues": {
+        "name": "cardrive",
+        "price": 5050
+      },
+      "timestamp": "2026-12-20T03:36:15.234Z"
+    },
+    {
+      "id": "aud-db9c22b8-5211-4bbc-9ef9-c9f25842953b",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "userName": "car owner",
+      "role": "OWNER",
+      "action": "ENQUIRY_CONVERTED",
+      "entityType": "enquiry",
+      "entityId": "enq-9a9bf0e9-61de-4bd9-8901-d1bf13a0b811",
+      "oldValues": null,
+      "newValues": {
+        "learnerId": "lrn-e8610ff1-43ae-4bb6-b2ec-d19464af136a",
+        "enrollmentId": "enr-5c1a1503-f750-4f65-aedc-f13c49a4a297",
+        "courseId": "course-car-learner"
+      },
+      "timestamp": "2026-12-20T03:34:54.423Z"
+    },
+    {
+      "id": "aud-a07df3e6-7fd2-4f67-82ef-6bce5b023907",
+      "userId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "userName": "car owner",
+      "role": "OWNER",
+      "action": "OWNER_ACCOUNT_INITIALIZED",
+      "entityType": "user",
+      "entityId": "user-4903ec28-c354-48cc-8d19-683596b551bd",
+      "oldValues": null,
+      "newValues": {
+        "email": "owner@gmail.com",
+        "fullName": "car owner"
+      },
+      "timestamp": "2026-12-20T03:32:41.511Z"
+    }
+  ],
   "importHistory": []
 }
